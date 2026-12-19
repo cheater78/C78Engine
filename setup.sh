@@ -8,12 +8,6 @@ run_compiler=()
 run_premake=()
 pkg_install=()
 
-# test Vulkan SDK
-if [[ -z "${VULKAN_SDK:-}" || ! -d "$VULKAN_SDK" ]]; then
-    echo "VULKAN_SDK not found! The VulkanSDK has to be installed and the VULKAN_SDK system variable has to be set!"
-    exit 1
-fi
-
 # platform detection
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then # linux
 
@@ -21,8 +15,10 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then # linux
 
     if [[ "$ID" == "debian" || "$ID_LIKE" == *debian* ]]; then
         pkg_install=(apt install -y)
+        vulkan_packages=(libvulkan-dev)
     else
         pkg_install=(pacman -Sy --needed --noconfirm)
+        vulkan_packages=(vulkan-headers vulkan-icd-loader)
     fi
 
     # test git
@@ -31,6 +27,49 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then # linux
         [[ -z "$confirm" || "$confirm" == [yY] || "$confirm" == [yY][eE][sS] ]] || exit 1
         sudo "${pkg_install[@]}" git
     fi
+
+    if [[ -n "${VULKAN_SDK:-}" ]]; then
+        vulkan_include_dir="$VULKAN_SDK/include"
+    else
+        vulkan_include_dir="/usr/include"
+    fi
+    vulkan_core_header="$vulkan_include_dir/vulkan/vulkan_core.h"
+    vulkan_header_version=""
+    if [[ -f "$vulkan_core_header" ]]; then
+        vulkan_header_version=$(awk '$1 == "#define" && $2 == "VK_HEADER_VERSION" { print $3; exit }' "$vulkan_core_header")
+    fi
+    vulkan_loader_available=false
+    if [[ -n "${VULKAN_SDK:-}" ]]; then
+        if [[ -f "$VULKAN_SDK/lib/vulkan.so" || -f "$VULKAN_SDK/lib/libvulkan.so" ]]; then
+            vulkan_loader_available=true
+        fi
+    elif ldconfig -p 2>/dev/null | grep -q 'libvulkan\.so '; then
+        vulkan_loader_available=true
+    fi
+    if [[ ! "$vulkan_header_version" =~ ^[0-9]+$ ]] || (( vulkan_header_version < 318 )) || [[ "$vulkan_loader_available" != true ]]; then
+        echo "Vulkan development files are missing or too old; NVRHI requires Vulkan-Headers 1.4.318 or newer."
+        if [[ -n "${VULKAN_SDK:-}" ]]; then
+            echo "Update VULKAN_SDK or unset it to use system Vulkan development files."
+            exit 1
+        fi
+
+        read -r -p "Install the Vulkan development packages? (Y/n) " confirm
+        [[ -z "$confirm" || "$confirm" == [yY] || "$confirm" == [yY][eE][sS] ]] || exit 1
+        sudo "${pkg_install[@]}" "${vulkan_packages[@]}"
+        vulkan_header_version=""
+        if [[ -f "$vulkan_core_header" ]]; then
+            vulkan_header_version=$(awk '$1 == "#define" && $2 == "VK_HEADER_VERSION" { print $3; exit }' "$vulkan_core_header")
+        fi
+        if ldconfig -p 2>/dev/null | grep -q 'libvulkan\.so '; then
+            vulkan_loader_available=true
+        fi
+        if [[ ! "$vulkan_header_version" =~ ^[0-9]+$ ]] || (( vulkan_header_version < 318 )) || [[ "$vulkan_loader_available" != true ]]; then
+            echo "Required Vulkan development files are still unavailable."
+            exit 1
+        fi
+    fi
+
+    git -C "$parent_path" submodule update --init --recursive
 
     # test make
     if ! command -v make >/dev/null 2>&1; then
@@ -52,7 +91,6 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then # linux
     else
 		if ! [ -x "$parent_path/vendor/premake/bin/release/premake5" ]; then
             echo "premake not found! updating submodules"
-            git submodule update --init --recursive
             echo "compiling premake"
             cd "$parent_path/vendor/premake/"
             make -f Bootstrap.mak linux      # Linux and similar Posix systems

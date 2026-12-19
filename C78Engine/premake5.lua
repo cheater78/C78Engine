@@ -34,6 +34,7 @@ project "C78Engine"
 		"%{IncludeDir.freetype}",
 		"%{IncludeDir.msdf_atlas_gen}",
 		"%{IncludeDir.tinygltf}",
+		"%{IncludeDir.NVRHI}",
 	}
 	
 	links
@@ -45,6 +46,8 @@ project "C78Engine"
 		"msdf-atlas-gen",
 		"msdfgen",
 		"freetype",
+		"nvrhi_vk",
+		"nvrhi",
 		"%{Library.Vulkan}"
 	}
 	
@@ -71,7 +74,8 @@ project "C78Engine"
 		}
 		
 		links{
-			"opengl32.lib"
+			"opengl32.lib",
+			"nvrhi_d3d12"
 		}
 		
 	filter "system:Linux"

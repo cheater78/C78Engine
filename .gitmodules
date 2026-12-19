@@ -31,3 +31,6 @@
 [submodule "C78Engine/vendor/tinygltf"]
 	path = C78Engine/vendor/tinygltf
 	url = https://github.com/cheater78/tinygltf.git
+[submodule "C78Engine/vendor/NVRHI"]
+	path = C78Engine/vendor/NVRHI
+	url = https://github.com/cheater78/C78E-NVRHI.git

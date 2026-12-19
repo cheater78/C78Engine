@@ -1,6 +1,7 @@
 -- C78E Dependencies
 
 VULKAN_SDK = os.getenv("VULKAN_SDK")
+local hasVulkanSDK = VULKAN_SDK ~= nil and VULKAN_SDK ~= ""
 
 -- Include Directories
 IncludeDir = {}
@@ -17,13 +18,14 @@ IncludeDir["msdfgen"] =	"%{wks.location}/C78Engine/vendor/msdf-atlas-gen/msdfgen
 IncludeDir["freetype"] =	"%{wks.location}/C78Engine/vendor/msdf-atlas-gen/msdfgen/freetype/include"
 IncludeDir["msdf_atlas_gen"] =	"%{wks.location}/C78Engine/vendor/msdf-atlas-gen/msdf-atlas-gen"
 IncludeDir["tinygltf"] =	"%{wks.location}/C78Engine/vendor/tinygltf"
+IncludeDir["NVRHI"] =		"%{wks.location}/C78Engine/vendor/NVRHI/include"
 
 if os.host() == "windows" then
 	IncludeDir["VulkanSDK"] = 	"%{VULKAN_SDK}/Include"
     IncludeDir["shaderc"] = 	"%{VULKAN_SDK}/Include/shaderc"
     IncludeDir["SPIRV_Cross"] = "%{VULKAN_SDK}/Include/spirv_cross"
 elseif os.host() == "linux" then
-	IncludeDir["VulkanSDK"] = 	"%{VULKAN_SDK}/include"
+	IncludeDir["VulkanSDK"] = 	hasVulkanSDK and (VULKAN_SDK .. "/include") or "/usr/include"
     IncludeDir["shaderc"] = 	"%{VULKAN_SDK}/include/shaderc"
     IncludeDir["SPIRV_Cross"] = "%{VULKAN_SDK}/include/spirv_cross"
 end
@@ -50,7 +52,7 @@ if os.host() == "windows" then
     Library["BCrypt"] = "Bcrypt.lib"
 
 elseif os.host() == "linux" then
-    Library["Vulkan"] = "%{VULKAN_SDK}/lib/vulkan"
+    Library["Vulkan"] = hasVulkanSDK and (VULKAN_SDK .. "/lib/vulkan") or "vulkan"
     --TODO: VKLayerUtils does not exist any more!, check if needed -> update
 
     Library["ShaderC_Debug"] = "%{VULKAN_SDK}/lib/shaderc_shared"

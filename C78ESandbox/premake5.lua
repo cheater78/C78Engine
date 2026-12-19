@@ -34,6 +34,7 @@ project "C78ESandbox"
 		"%{IncludeDir.freetype}",
 		"%{IncludeDir.msdf_atlas_gen}",
 		"%{IncludeDir.tinygltf}",
+		"%{IncludeDir.NVRHI}",
 	}
 
 	links
@@ -46,6 +47,8 @@ project "C78ESandbox"
 		"msdf-atlas-gen",
 		"msdfgen",
 		"freetype",
+		"nvrhi_vk",
+		"nvrhi",
 		"%{Library.Vulkan}"
 	}
 
@@ -61,6 +64,10 @@ project "C78ESandbox"
 
 		defines{
 			"C78E_PLATFORM_WINDOWS"
+		}
+
+		links{
+			"nvrhi_d3d12"
 		}
 		
 	filter "system:Linux"
