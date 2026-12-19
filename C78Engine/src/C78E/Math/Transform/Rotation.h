@@ -52,6 +52,7 @@ namespace C78E::Math {
         }
     public:
         Rotation() = default;
+        Rotation(const Rotation&) = default;
         Rotation(const vec<eulerAngleCount>& eulerAngles) : m_Rotation(eulerAnglesToTransformMatrix(eulerAngles)) { }
         Rotation(const matd& rotation) : m_Rotation(rotation) { /*TODO: validate rotation matrix*/ }
         ~Rotation() = default;
@@ -137,6 +138,7 @@ namespace C78E::Math {
         }
     public:
         Rotation() = default;
+        Rotation(const Rotation&) = default;
         Rotation(scalar angle) : m_Rotation(angle) { }
         Rotation(const matd& rotation) : m_Rotation(matToAngle(rotation)) { /*TODO: validate rotation matrix*/ }
         ~Rotation() = default;
@@ -270,7 +272,7 @@ namespace std {
     template<::C78E::Math::Dimension dim>
     struct hash<::C78E::Math::Rotation<dim>> {
         size_t operator()(const ::C78E::Math::Rotation<dim>& rot) const {
-            return hash<::C78E::Math::Rotation<dim>::matd>()(rot.toMat());
+            return hash<typename ::C78E::Math::Rotation<dim>::matd>()(rot.toMat());
         }
     };
 

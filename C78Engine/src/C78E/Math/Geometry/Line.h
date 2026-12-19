@@ -13,8 +13,8 @@ namespace C78E::Math {
 	struct Line {
 	public:
 		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
+		using Point = ::C78E::Math::Point<dim>;
+		using Vector = ::C78E::Math::Vector<dim>;
 	public:
 		Line() = default;
 		Line(const Vector& direction, const Point& support = Point(0.f)) : m_Direction(direction.normalize()), m_Support(support) { }

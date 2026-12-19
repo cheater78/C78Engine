@@ -18,9 +18,9 @@ namespace C78E {
 
 		virtual void onAttach() {}
 		virtual void onDetach() {}
-		virtual void onUpdate(Timestep ts) {}
+		virtual void onUpdate(Timestep) {}
 		virtual void onDebugRender() {}
-		virtual void onEvent(Event& event) { }
+		virtual void onEvent(Event&) { }
 
 		const std::string& getName() const { return m_Name; }
 	protected:

@@ -4,19 +4,19 @@
 
 namespace C78E::Physics {
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct CylinderCollider : public Collider<dim> {
 	public:
-		using vecd = vec<dim>;
-		using matd = mat<dim + 1>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using AABB = AABB<dim>;
-		using Collider = Collider<dim>;
-		using Transform = Transform<dim>;
+		using vecd = Math::vec<dim>;
+		using matd = Math::mat<dim + 1>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		using AABB = Math::AABB<dim>;
+		using Collider = ::C78E::Physics::Collider<dim>;
+		using Transform = Math::Transform<dim>;
 	public:
 		CylinderCollider() = default;
-		CylinderCollider(Point start, Point end, scalar radius) : Collider(), m_Start(start), m_End(end), m_Radius(Vector(radius)) { }
+		CylinderCollider(Point start, Point end, Math::scalar radius) : Collider(), m_Start(start), m_End(end), m_Radius(Vector(radius)) { }
 		CylinderCollider(Point start, Point end, Vector radius) : Collider(), m_Start(start), m_End(end), m_Radius(radius) { }
 		CylinderCollider(CylinderCollider&) = default;
 		CylinderCollider(const CylinderCollider&) = default;
@@ -55,16 +55,16 @@ namespace C78E::Physics {
 			const Vector pointCenterLocal = point - center;
 			if(pointCenterLocal.isNullVector()) return point;
 
-			const scalar pointAxisComponent = pointCenterLocal.projectionScaleOn(axis);
+			const Math::scalar pointAxisComponent = pointCenterLocal.projectionScaleOn(axis);
 			const bool isPointOutsideAxis = pointAxisComponent < -1.f || pointAxisComponent > 1.f;
-			const scalar pointDistanceFromAxis = (1.f - glm::abs(pointAxisComponent)) * axis.length();
+			const Math::scalar pointDistanceFromAxis = (1.f - glm::abs(pointAxisComponent)) * axis.length();
 
 			const Vector radiusOnAxis = radius.projectOn(axis);
 			const Vector radiusOnPlane = radius - radiusOnAxis;
 
-			const scalar pointOnRadiusOnPlaneComponent = pointCenterLocal.projectionScaleOn(radiusOnPlane);
+			const Math::scalar pointOnRadiusOnPlaneComponent = pointCenterLocal.projectionScaleOn(radiusOnPlane);
 			const bool isPointOutsideRadius = pointOnRadiusOnPlaneComponent < -1.f || pointOnRadiusOnPlaneComponent > 1.f;
-			const scalar pointDistanceFromRadius = (1.f - glm::abs(pointOnRadiusOnPlaneComponent)) * radiusOnPlane.length();
+			const Math::scalar pointDistanceFromRadius = (1.f - glm::abs(pointOnRadiusOnPlaneComponent)) * radiusOnPlane.length();
 
 			const bool snapAxis = pointDistanceFromAxis < pointDistanceFromRadius;
 			const bool snapRadius = pointDistanceFromRadius < pointDistanceFromAxis;
@@ -90,7 +90,7 @@ namespace C78E::Physics {
 			const Point center = Math::transform(getCenter(), transformToVectorSpace.toMat());
 			const Vector radius = Math::transform(getRadius(), transformToVectorSpace.toMat());
 
-			const scalar projectionLengthOnAxis = axis.dot(direction) / axis.lengthSquared();
+			const Math::scalar projectionLengthOnAxis = axis.dot(direction) / axis.lengthSquared();
 			Point baseAxisPoint = center;
 			if(projectionLengthOnAxis > 0.f) {
 				baseAxisPoint = center + axis;
@@ -100,7 +100,7 @@ namespace C78E::Physics {
 			const Vector radiusOnAxis = radius.projectOn(axis);
 			const Vector radiusOnPlane = radius - radiusOnAxis;
 
-			const scalar projectionLengthOnPlane = radiusOnPlane.dot(direction) / radiusOnPlane.lengthSquared();
+			const Math::scalar projectionLengthOnPlane = radiusOnPlane.dot(direction) / radiusOnPlane.lengthSquared();
 			Point nearSurfacePoint = baseAxisPoint;
 			if(projectionLengthOnPlane > 0.f) {
 				nearSurfacePoint += radiusOnPlane;
@@ -128,8 +128,8 @@ namespace C78E::Physics {
 		Vector m_Radius = Vector();
 	};
 
-	template<Dimension dim>
-	CylinderCollider<dim> transform(const CylinderCollider<dim>& collider, const Transform<dim>& transform) {
+	template<Math::Dimension dim>
+	CylinderCollider<dim> transform(const CylinderCollider<dim>& collider, const Math::Transform<dim>& transform) {
 		return CylinderCollider<dim>(Math::transform(collider.getStart(), transform.toMat()), Math::transform(collider.getEnd(), transform.toMat()), Math::transform(collider.getRadius(), transform.toMat()));
 	}
 }

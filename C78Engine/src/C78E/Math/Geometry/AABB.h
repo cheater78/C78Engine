@@ -11,10 +11,10 @@ namespace C78E::Math {
 	struct AABB {
 	public:
 		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
+		using Point = ::C78E::Math::Point<dim>;
+		using Vector = ::C78E::Math::Vector<dim>;
 		template<PointsCount counts>
-		using Points = Points<dim, counts>;
+		using Points = ::C78E::Math::Points<dim, counts>;
 		template<VectorsCount counts>
 		using Vectors = Vectors<dim, counts>;
 	public:

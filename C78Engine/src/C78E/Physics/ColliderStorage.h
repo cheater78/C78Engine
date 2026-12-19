@@ -11,7 +11,7 @@ namespace C78E::Physics {
 	 * @brief ColliderStorage, Memory for all Colliders, storing Colliders type agnostic
 	 * @tparam dim 2D or 3D
 	 */
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	class ColliderStorage {
 	public:
 		class ColliderType {

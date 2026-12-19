@@ -61,8 +61,8 @@ namespace C78E {
 
 
 
-        void onCMDClear(std::string cmd) { this->clearLog(); }
-        void onCMDClose(std::string cmd) { this->m_Visible = false; }
+        void onCMDClear(std::string) { this->clearLog(); }
+        void onCMDClose(std::string) { this->m_Visible = false; }
         
     };
 

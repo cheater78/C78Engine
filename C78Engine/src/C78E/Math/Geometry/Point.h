@@ -106,7 +106,7 @@ namespace C78E::Math {
 	public:
 		using vecd = vec<dim>;
 		using CoordVec = vec<dim + 1>;
-		using HomogeneousCoordinate = HomogeneousCoordinate<dim>;
+		using HomogeneousCoordinate = ::C78E::Math::HomogeneousCoordinate<dim>;
 	public:
 		Point() : HomogeneousCoordinate(vecd(0.f), 1.f) { }
 		Point(std::initializer_list<scalar> list) : HomogeneousCoordinate(list, 1.f) { normalize(); }
@@ -283,7 +283,7 @@ namespace C78E::Math {
 	public:
 		using vecd = vec<dim>;
 		using CoordVec = vec<dim + 1>;
-		using HomogeneousCoordinate = HomogeneousCoordinate<dim>;
+		using HomogeneousCoordinate = ::C78E::Math::HomogeneousCoordinate<dim>;
 	public:
 		Vector() : HomogeneousCoordinate(vecd(0.f), 0.f) { }
 		Vector(std::initializer_list<scalar> list) : HomogeneousCoordinate (list, 0.f) {
@@ -860,7 +860,7 @@ namespace std {
 	template<C78E::Math::Dimension dim>
 	struct hash<C78E::Math::Point<dim>> {
 		size_t operator()(const C78E::Math::Point<dim>& point) const {
-			return hash<C78E::Math::Point<dim>::CoordVec>()(point.getHomogeneousCoordinate());
+			return hash<typename C78E::Math::Point<dim>::CoordVec>()(point.getHomogeneousCoordinate());
 		}
 	};
 
@@ -873,7 +873,7 @@ namespace std {
 	template<C78E::Math::Dimension dim>
 	struct hash<C78E::Math::Vector<dim>> {
 		size_t operator()(const C78E::Math::Vector<dim>& vector) const {
-			return hash<C78E::Math::Vector<dim>::CoordVec>()(vector.getHomogeneousCoordinate());
+			return hash<typename C78E::Math::Vector<dim>::CoordVec>()(vector.getHomogeneousCoordinate());
 		}
 	};
 

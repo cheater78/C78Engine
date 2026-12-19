@@ -11,7 +11,7 @@ namespace C78E::Physics {
 	 * @brief CollisionObjectStorage, Memory for all CollisionObjects, storing CollisionObjects type agnostic
 	 * @tparam dim 2D or 3D
 	 */
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	class CollisionObjectStorage {
 	public:
 		class CollisionObjectType {

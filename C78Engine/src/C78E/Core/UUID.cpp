@@ -61,10 +61,10 @@ namespace C78E {
 		const size_t loPad = 16 - loSiz;
 		const size_t upPad = 16 - upSiz;
 
-		for (uint8_t i = 44; i > 5; i--)
-			if (i % 5 == 0 || ((i < 25) && (i - 5 < 1 + ((5 * upPad) / 4)) || ((i > 25) && (i - 25 < 1 + ((5 * loPad) / 4)))))
+		for (size_t i = 44; i > 5; i--)
+			if (i % 5 == 0 || ((i < 25) && ((i - 5) < 1 + ((5 * upPad) / 4))) || ((i > 25) && ((i - 25) < 1 + ((5 * loPad) / 4))))
 				continue;
-			else *(str + i) = (i < 25) ? *((char*)up.c_str() + ((4 * (i - 05) / 5) - upPad)) : *((char*)lo.c_str() + ((4 * (i - 25) / 5) - loPad));
+			else *(str + i) = (i < 25) ? *((char*)up.c_str() + ((4 * (i - 5) / 5) - upPad)) : *((char*)lo.c_str() + ((4 * (i - 25) / 5) - loPad));
 		return str;
 	}
 

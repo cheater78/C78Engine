@@ -13,8 +13,8 @@ namespace C78E::Math {
 	public:
 		using vecd = vec<dim>;
 		using matd = mat<dim + 1>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
+		using Point = ::C78E::Math::Point<dim>;
+		using Vector = ::C78E::Math::Vector<dim>;
 		using HC = HomogeneousCoordinate<dim>;
 	public:
 		Plane() = default;

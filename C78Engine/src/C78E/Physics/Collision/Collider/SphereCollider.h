@@ -8,20 +8,20 @@ namespace C78E::Physics {
 	 * @brief SphereCollider, with a Center and Radius
 	 * @tparam dim 2D -> CircleCollider or 3D -> SphereCollider
 	 */
-	template<Dimension dim>
-	struct SphereCollider : public Collider<dim>, protected Sphere<dim> {
+	template<Math::Dimension dim>
+	struct SphereCollider : public Collider<dim>, protected Math::Sphere<dim> {
 	public:
-		using vecd = vec<dim>;
-		using matd = mat<dim + 1>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using Sphere = Sphere<dim>;
-		using AABB = AABB<dim>;
-		using Transform = Transform<dim>;
-		using Collider = Collider<dim>;
+		using vecd = Math::vec<dim>;
+		using matd = Math::mat<dim + 1>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		using Sphere = Math::Sphere<dim>;
+		using AABB = Math::AABB<dim>;
+		using Transform = Math::Transform<dim>;
+		using Collider = ::C78E::Physics::Collider<dim>;
 	public:
 		SphereCollider() = default;
-		SphereCollider(Point center, scalar radius) : Collider(), Sphere(center, radius) { }
+		SphereCollider(Point center, Math::scalar radius) : Collider(), Sphere(center, radius) { }
 		SphereCollider(Point center, Vector radius) : Collider(), Sphere(center, radius) { }
 		SphereCollider(const Sphere& sphere) : Collider(), Sphere(sphere) { }
 		SphereCollider(SphereCollider&) = default;
@@ -77,8 +77,8 @@ namespace C78E::Physics {
 		// Sphere
 	};
 
-	template<Dimension dim>
-	SphereCollider<dim> transform(const SphereCollider<dim>& sphere, const Transform<dim>& transform) {
+	template<Math::Dimension dim>
+	SphereCollider<dim> transform(const SphereCollider<dim>& sphere, const Math::Transform<dim>& transform) {
 		return SphereCollider<dim>(Math::transform(sphere.getSphere(), transform.toMat()));
 	}
 }

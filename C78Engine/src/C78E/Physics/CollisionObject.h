@@ -4,22 +4,22 @@
 
 namespace C78E::Physics {
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct Collision;
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	using CollisionCallbackFunc = std::function<void(Collision<dim>&, Timestep)>;
 	
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	class RigidBody;
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	class CollisionObject {
 	public:
-		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using Transform = Transform<dim>;
+		using vecd = Math::vec<dim>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		using Transform = Math::Transform<dim>;
 	public:
 		CollisionObject(Collider<dim>* collider, CollisionCallbackFunc<dim> onCollisionCallback = nullptr)
 		: m_Collider(collider), m_OnCollision(onCollisionCallback) {
@@ -46,7 +46,7 @@ namespace C78E::Physics {
 			if constexpr(dim != Math::Dimensions::D2) {
 				return m_Transform->getTranslation();
 			} else {
-				return m_Transform->getTranslation().refit<Math::Dimensions::D2>();
+				return m_Transform->getTranslation().template refit<Math::Dimensions::D2>();
 			}
 		}
 		virtual const Vector& getScale() const final {
@@ -97,13 +97,13 @@ namespace C78E::Physics {
 		CollisionCallbackFunc<dim> m_OnCollision = nullptr;
 	};
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	class RigidBody : public CollisionObject<dim> {
 	public:
-		using vecd = vec<dim>;
-		using matd = mat<dim + 1>;
-		using Transform = Transform<dim>;
-		using Rotation = Rotation<dim>;
+		using vecd = Math::vec<dim>;
+		using matd = Math::mat<dim + 1>;
+		using Transform = Math::Transform<dim>;
+		using Rotation = Math::Rotation<dim>;
 	public:
 		RigidBody(Collider<dim>* collider,
 			bool isKinematic, float mass, bool useWorldGravity, vecd gravity,
@@ -198,10 +198,10 @@ namespace C78E::Physics {
 			return m_IsSimulated;
 		}
 
-		virtual scalar getMass() const {
+		virtual Math::scalar getMass() const {
 			return m_Mass;
 		}
-		virtual scalar setMass(scalar mass) {
+		virtual Math::scalar setMass(Math::scalar mass) {
 			return m_Mass = mass;
 		}
 
@@ -234,7 +234,7 @@ namespace C78E::Physics {
 		Rotation m_AngularVelocity = Rotation();
 		matd m_InvInteria = glm::inverse(matd(1.0f));
 
-		scalar m_Mass = 0.f; //TODO: invMass? why?
+		Math::scalar m_Mass = 0.f; //TODO: invMass? why?
 
 		bool m_UseWorldGravity = true;
 		vecd m_Gravity = vecd(0.f);
@@ -245,7 +245,7 @@ namespace C78E::Physics {
 		PhysicsMaterial m_Material = PhysicsMaterial();
 	};
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct Collision {
 		CollisionObject<dim>* objA;
 		CollisionObject<dim>* objB;

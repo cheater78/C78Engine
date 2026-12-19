@@ -77,7 +77,7 @@ namespace C78E::STBImage {
 		const ImageSize size = { static_cast<uint32_t>(width), static_cast<uint32_t>(height) };
 		Ref<Image2D> image = createRef<Image2D>(format, size, data);
 
-		free(data);
+		stbi_image_free(data);
 
 		C78E_CORE_TRACE("ImageLoader::loadImageSDR:    ByteSize:      {}B", std::to_string(image->getByteSize()));
 		C78E_CORE_TRACE("ImageLoader::loadImageSDR:    ImageSize:     {}", std::to_string(image->getSize()));
@@ -92,7 +92,7 @@ namespace C78E::STBImage {
 		C78E_CORE_VALIDATE(ImageFormat::isHDRFormat(desiredFormat) || desiredFormat == ImageFormat::None, return nullptr, "ImageLoader::loadImageHDR: Unsupported Image Format: {}", std::to_string(desiredFormat));
 		Timer timer{};
 		int width, height, channels;
-		void* data = nullptr;
+		float* data = nullptr;
 
 		// becomes 0 for None, which is also the default for stbimage -> image will be loaded in native format
 		int desiredChannels = static_cast<int>(desiredFormat.getElementCount());
@@ -108,7 +108,7 @@ namespace C78E::STBImage {
 		stbi_ldr_to_hdr_scale(nativeSDRToHDRScale);
 		stbi_set_flip_vertically_on_load(flipVert ? 1 : 0);
 
-		data = stbi_load(file.string().c_str(), &width, &height, &channels, desiredChannels);
+		data = stbi_loadf(file.string().c_str(), &width, &height, &channels, desiredChannels);
 
 		s_ThreadSafetyWarning--;
 
@@ -117,11 +117,11 @@ namespace C78E::STBImage {
 			return nullptr;
 		}
 
-		const ImageFormat format = (desiredFormat == ImageFormat::None) ? getSDRFormatFromByteSize(static_cast<uint32_t>(channels)) : desiredFormat;
+		const ImageFormat format = (desiredFormat == ImageFormat::None) ? getHDRFormatFromByteSize(static_cast<uint32_t>(channels)) : desiredFormat;
 		const ImageSize size = { static_cast<uint32_t>(width), static_cast<uint32_t>(height) };
 		Ref<Image2D> image = createRef<Image2D>(format, size, data);
 
-		free(data);
+		stbi_image_free(data);
 
 		C78E_CORE_TRACE("ImageLoader::loadImageHDR:    ByteSize:      {}B", std::to_string(image->getByteSize()));
 		C78E_CORE_TRACE("ImageLoader::loadImageHDR:    ImageSize:     {}", std::to_string(image->getSize()));

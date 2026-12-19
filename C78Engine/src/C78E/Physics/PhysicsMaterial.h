@@ -13,9 +13,9 @@ namespace C78E::Physics {
 		}
 		~PhysicsMaterial() = default;
 
-		scalar dynamicFriction = 0.0f;
-		scalar staticFriction = 0.0f;
-		scalar restitution = 1.0f;
+		Math::scalar dynamicFriction = 0.0f;
+		Math::scalar staticFriction = 0.0f;
+		Math::scalar restitution = 1.0f;
 	};
 
 }

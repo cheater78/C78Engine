@@ -64,7 +64,7 @@ namespace C78E {
 		bool operator<(uint8_t other) const { return this->m_Resolution < other; }
 		operator uint8_t() const { return m_Resolution; }
 
-		static ivec2 resolution(Resolution resolution);
+		static Math::ivec2 resolution(Resolution resolution);
 		static std::string resolutionToString(const Resolution& resolution);
 		static Resolution resolutionFromString(const std::string& resolutionString);
 
@@ -72,13 +72,13 @@ namespace C78E {
 		static const std::array<uint8_t, 25>& resolutionTypes();
 
 	private:
-		static const std::array<ivec2, 25> s_Resolutions;
+		static const std::array<Math::ivec2, 25> s_Resolutions;
 		uint8_t m_Resolution;
 	};
 
 	struct WindowProperties {
 		std::string title = "C78Engine Window";
-		uvec2 size = Resolution::resolution(Resolution::FHD);
+		Math::uvec2 size = Resolution::resolution(Resolution::FHD);
 		WindowMode windowMode = WindowMode::Windowed;
 		WindowRefreshMode refreshMode = WindowRefreshMode::Vsync;
 		WindowMouseCursorMode mouseMode = WindowMouseCursorMode::Normal;

@@ -1,4 +1,5 @@
 #pragma once
+#include <C78E/Math/Core/Dimension.h>
 #include <C78E/Physics/Collision/CollisionPoints.h>
 #include <C78E/Physics/Collision/Collider/Collider.h>
 #include "Simplex.h"
@@ -10,26 +11,26 @@ namespace C78E::Physics {
 #define GJK_MAX_ITER 32
 #endif
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct GJK {
 	public:
-		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		template<PointsCount size>
-		using Points = Points<dim, size>;
-		template<VectorsCount size>
-		using Vectors = Vectors<dim, size>;
-		using AABB = AABB<dim>;
-		using Transform = Transform<dim>;
-		using Simplex = Simplex<dim>;
-		using Collider = Collider<dim>;
+		using vecd = Math::vec<dim>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		template<Math::PointsCount size>
+		using Points = Math::Points<dim, size>;
+		template<Math::VectorsCount size>
+		using Vectors = Math::Vectors<dim, size>;
+		using AABB = Math::AABB<dim>;
+		using Transform = Math::Transform<dim>;
+		using Simplex = ::C78E::Physics::Simplex<dim>;
+		using Collider = ::C78E::Physics::Collider<dim>;
 	public:
 		static std::pair<bool, Simplex> calculate(const Collider& colliderA, Transform& transformA, const  Collider& colliderB, Transform& transformB) {
 			const AABB boxAworld = Math::transform(colliderA.getBounds(), transformA.toMat());
 			const AABB boxBworld = Math::transform(colliderB.getBounds(), transformB.toMat());
 
-			const Vector colliderDistance = (boxAworld.getCenter() - boxBworld.getCenter()).refit<dim>();
+			const Vector colliderDistance = (boxAworld.getCenter() - boxBworld.getCenter()).template refit<dim>();
 
 			Point support = Point(Collider::calculateColliderDistanceVec(colliderA, transformA, colliderB, transformB, colliderDistance).getDirection());
 

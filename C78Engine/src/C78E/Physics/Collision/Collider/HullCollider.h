@@ -8,25 +8,25 @@ namespace C78E::Physics {
 	 * @brief HullCollider, for convex Meshes
 	 * @tparam dim 
 	 */
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct HullCollider : public AABBCollider<dim> {
-		using vecd = vec<dim>;
-		using matd = mat<dim + 1>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		template<PointsCount count>
-		using Points = Points<dim, count>;
-		template<VectorsCount count>
-		using Vectors = Vectors<dim, count>;
-		using DynamicPoints = DynamicPoints<dim>;
-		using DynamicVectors = DynamicVectors<dim>;
-		using Quad = Quad<dim>;
-		using AABB = AABB<dim>;
-		using Collider = Collider<dim>;
-		using AABBCollider = AABBCollider<dim>;
-		using Transform = Transform<dim>;
+		using vecd = Math::vec<dim>;
+		using matd = Math::mat<dim + 1>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		template<Math::PointsCount count>
+		using Points = Math::Points<dim, count>;
+		template<Math::VectorsCount count>
+		using Vectors = Math::Vectors<dim, count>;
+		using DynamicPoints = Math::DynamicPoints<dim>;
+		using DynamicVectors = Math::DynamicVectors<dim>;
+		using Quad = Math::Quad<dim>;
+		using AABB = Math::AABB<dim>;
+		using Collider = ::C78E::Physics::Collider<dim>;
+		using AABBCollider = ::C78E::Physics::AABBCollider<dim>;
+		using Transform = Math::Transform<dim>;
 	public:
-		template<PointsCount count>
+		template<Math::PointsCount count>
 		static HullCollider<dim> createStatic(const Points<count>& points) {
 			HullCollider<dim> collider;
 			collider.m_HullPoints.reserve(count);
@@ -37,16 +37,16 @@ namespace C78E::Physics {
 			return collider;
 		}
 		static HullCollider<dim> createTriangle() {
-			return createStatic(Triangle::getUnitTriangle());
+			return createStatic(Math::Triangle<dim>::getUnitTriangle());
 		}
 		static HullCollider<dim> createSquare() {
 			return createStatic(Quad::getUnitQuadPoints());
 		}
 		static HullCollider<dim> createTetrahedon() {
-			return createStatic(Tetrahedon::getUnitTetrahedon());
+			return createStatic(Math::Tetrahedon<dim>::getUnitTetrahedon());
 		}
 		static HullCollider<dim> createCube() {
-			return createStatic(Cube::getUnitCube());
+			return createStatic(Math::Cube<dim>::getUnitCube());
 		}
 
 	
@@ -88,12 +88,12 @@ namespace C78E::Physics {
 		 */
 		virtual Point nearSurfacePoint(Transform& transformToPointSpace, const Point& point) const override {
 			Points<dim> closestPoints; // closest Surface to point
-			std::array<scalar, dim> closestDistances;
-			closestDistances.fill(+scalar_limit::infinity());
+			std::array<Math::scalar, dim> closestDistances;
+			closestDistances.fill(+Math::scalar_limit::infinity());
 			
 			for(const Point& hullPointLocal : m_HullPoints) {
 				const Point hullPoint = Math::transform(hullPointLocal, transformToPointSpace.toMat());
-				const scalar pointDistance = (hullPoint - point).length();
+				const Math::scalar pointDistance = (hullPoint - point).length();
 				for(size_t i = 0; i < dim; i++) {
 					if(pointDistance < closestDistances[i]) {
 						for(size_t j = dim - 1; j > i; j--) {
@@ -109,7 +109,7 @@ namespace C78E::Physics {
 
 			const Vector pointSurfaceLocal = point - closestPoints[0];
 			Vectors<dim - 1> surfaceVectors;
-			for(VectorsCount i = 0; i < dim - 1; i++) {
+			for(Math::VectorsCount i = 0; i < dim - 1; i++) {
 				surfaceVectors[i] = closestPoints[i + 1] - closestPoints[0];
 			}
 			const Vector surfaceNormal = Math::cross<dim>(surfaceVectors);
@@ -117,8 +117,8 @@ namespace C78E::Physics {
 
 			Vector nearSurfacePointSurfaceLocal = pointSurfaceLocal - pointSurfaceNormalComponentSurfaceLocal;
 
-			for(VectorsCount i = 0; i < dim - 1; i++) {
-				const scalar projection = nearSurfacePointSurfaceLocal.dot(surfaceVectors[i]) / surfaceVectors[i].lengthSquared();
+			for(Math::VectorsCount i = 0; i < dim - 1; i++) {
+				const Math::scalar projection = nearSurfacePointSurfaceLocal.dot(surfaceVectors[i]) / surfaceVectors[i].lengthSquared();
 				if(projection < 0.f) {
 					nearSurfacePointSurfaceLocal += surfaceVectors[i] * -projection;
 				} else if(projection > 1.f) {
@@ -139,9 +139,9 @@ namespace C78E::Physics {
 			const Vector directionLocal = Math::transform(direction, transformToVectorSpace.toInvMat());
 
 			Point maxPoint = Point(0.f);
-			scalar maxDistance = -scalar_limit::infinity();
+			Math::scalar maxDistance = -Math::scalar_limit::infinity();
 			for(const Point& point : m_HullPoints) {
-				const scalar distance = directionLocal.dot(point.getOriginVector());
+				const Math::scalar distance = directionLocal.dot(point.getOriginVector());
 				if(distance > maxDistance) {
 					maxDistance = distance;
 					maxPoint = point;
@@ -159,8 +159,8 @@ namespace C78E::Physics {
 		DynamicPoints m_HullPoints;
 	};
 
-	template<Dimension dim>
-	HullCollider<dim> transform(const HullCollider<dim>& collider, const Transform<dim>& transform) {
+	template<Math::Dimension dim>
+	HullCollider<dim> transform(const HullCollider<dim>& collider, const Math::Transform<dim>& transform) {
 		return HullCollider<dim>(Math::transform(collider.getPoints(), transform.toMat()));
 	}
 
@@ -168,7 +168,7 @@ namespace C78E::Physics {
 	 * @brief DynamicHullColliders, 
 	 * @tparam dim
 	 */
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct DynamicHullColliders : public std::vector<HullCollider<dim>> {
 	public:
 		DynamicHullColliders() = default;
@@ -187,8 +187,8 @@ namespace C78E::Physics {
 		}
 	};
 
-	template<Dimension dim>
-	DynamicHullColliders<dim> transform(const DynamicHullColliders<dim>& hullColliders, const Transform<dim>& transform) {
+	template<Math::Dimension dim>
+	DynamicHullColliders<dim> transform(const DynamicHullColliders<dim>& hullColliders, const Math::Transform<dim>& transform) {
 		DynamicHullColliders<dim> transformedHullColliders;
 		transformedHullColliders.reserve(hullColliders.size());
 		for(const HullCollider<dim>& hullCollider : hullColliders) {

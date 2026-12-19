@@ -77,10 +77,10 @@ namespace std {
 		else {
 			return "NaN";
 		}
-		if (!_Dec || (_Dec == -1 && _Val == static_cast<T>(static_cast<long long>(_Val))) ) {
+		if (!_Dec || (_Dec == string::npos && _Val == static_cast<T>(static_cast<long long>(_Val)))) {
 			return to_string((long long)_Val);
 		}
-		else if (_Dec == -1) {
+		else if (_Dec == string::npos) {
 			out.erase(out.find_last_not_of('0') + 1, string::npos);
 			out.erase(out.find_last_not_of('.') + 1, string::npos);
 			return out;
@@ -130,14 +130,16 @@ namespace std {
 	 * @param count an optional element count to stop after concatenating <count> elements
 	 * @return the concatenated string
 	 */
-	_EXPORT_STD _NODISCARD inline string join(const vector<string>& strs, const string& del = "", size_t start = 0, size_t count = -1) {
+	_EXPORT_STD _NODISCARD inline string join(const vector<string>& strs, const string& del = "", size_t start = 0, size_t count = string::npos) {
 		string output;
 
 		assert(start < strs.size()); //TODO: no SmartLog Assert avail, maybe rearrange/move
-		assert(count == -1 || start + count < strs.size());
+		assert(count == string::npos || count <= strs.size() - start);
+		if (count == 0)
+			return output;
 
 		const auto& begin = strs.begin() + start;
-		const auto& end = (count == -1) ? strs.end() : begin + count;
+		const auto& end = (count == string::npos) ? strs.end() : begin + count;
 		output = *begin; // write first element, so del + elem can be appended
 		for (auto it = begin + 1; it != end; it++) { // start at second elem, skips if one elem only
 			output += del + *it; // append elems with leading delimiters -> no del after last elem
@@ -162,12 +164,12 @@ namespace std {
 	// string compare with caseSensitivity
 	template<typename charT>
 	struct nonCaseSensitiveEqual {
-		nonCaseSensitiveEqual(const locale& loc) : locale(loc) {}
+		nonCaseSensitiveEqual(const locale& loc) : m_locale(loc) {}
 		bool operator()(charT ch1, charT ch2) {
-			return toupper(ch1, locale) == toupper(ch2, locale);
+			return toupper(ch1, m_locale) == toupper(ch2, m_locale);
 		}
 	private:
-		const locale& locale;
+		const locale& m_locale;
 	};
 
 	template<typename T>

@@ -38,7 +38,7 @@ extern C78E::Application* C78E::createApplication();
 //	}
 //}
 
-int main(int argc, char** argv) {
+int main(int, char**) {
 	C78E::Log::init();
 	C78E_CORE_INFO("Logger started...");
 	C78E_INFO("Logger started...");

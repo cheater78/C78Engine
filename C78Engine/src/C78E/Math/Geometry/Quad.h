@@ -12,14 +12,14 @@ namespace C78E::Math {
 	struct Quad {
 	public:
 		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
+		using Point = ::C78E::Math::Point<dim>;
+		using Vector = ::C78E::Math::Vector<dim>;
 		static constexpr PointsCount s_Count = 4;
-		using Points = Points<dim, s_Count>;
-		using Line = Line<dim>;
-		using Lines = Lines<dim, 4>;
-		using Triangle = Triangle<dim>;
-		using Triangles = Triangles<dim, 2>;
+		using Points = ::C78E::Math::Points<dim, s_Count>;
+		using Line = ::C78E::Math::Line<dim>;
+		using Lines = ::C78E::Math::Lines<dim, 4>;
+		using Triangle = ::C78E::Math::Triangle<dim>;
+		using Triangles = ::C78E::Math::Triangles<dim, 2>;
 	private:
 		inline static const Points s_UnitQuadPoints{
 			glm::vec2(-.5f, -.5f),

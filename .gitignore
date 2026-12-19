@@ -415,3 +415,8 @@ bin-int/
 .vscode/
 
 config/
+
+# Local build diagnostics and generated compiler database
+/build-issues.json
+/compile_commands.json
+/log

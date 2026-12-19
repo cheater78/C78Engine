@@ -3,10 +3,10 @@
 
 namespace C78E::Physics {
 
-	template <Dimension dim>
+	template <Math::Dimension dim>
 	class ImpulseSolver : public CollisionSolver<dim> {
 	public:
-		using vecd = vec<dim>;
+		using vecd = Math::vec<dim>;
 		virtual ~ImpulseSolver() = default;
 
 		virtual void solve(std::vector<Collision<dim>>& collisions, Timestep deltaTime) override {
@@ -19,10 +19,10 @@ namespace C78E::Physics {
 				vecd aVel = aBody ? aBody->getVelocity() : vecd(0.0f);
 				vecd bVel = bBody ? bBody->getVelocity() : vecd(0.0f);
 				vecd rVel = bVel - aVel;
-				scalar nSpd = glm::dot(rVel, collision.points.normal.getDirection());
+				Math::scalar nSpd = glm::dot(rVel, collision.points.normal.getDirection());
 
-				scalar aInvMass = aBody ? 1.f / aBody->getMass() : 1.0f;
-				scalar bInvMass = bBody ? 1.f / bBody->getMass() : 1.0f;
+				Math::scalar aInvMass = aBody ? 1.f / aBody->getMass() : 1.0f;
+				Math::scalar bInvMass = bBody ? 1.f / bBody->getMass() : 1.0f;
 
 				// Impulse
 
@@ -31,10 +31,10 @@ namespace C78E::Physics {
 				if(nSpd <= 0.f)
 					continue;
 
-				scalar e = (aBody ? aBody->getMaterial().restitution : 1.0f)
+				Math::scalar e = (aBody ? aBody->getMaterial().restitution : 1.0f)
 					* (bBody ? bBody->getMaterial().restitution : 1.0f);
 
-				scalar j = -(1.0f + e) * nSpd / (aInvMass + bInvMass);
+				Math::scalar j = -(1.0f + e) * nSpd / (aInvMass + bInvMass);
 
 				vecd impluse = j * collision.points.normal.getDirection();
 
@@ -57,15 +57,15 @@ namespace C78E::Physics {
 					tangent = glm::normalize(tangent);
 				}
 
-				scalar fVel = glm::dot(rVel, tangent);
+				Math::scalar fVel = glm::dot(rVel, tangent);
 
-				scalar aSF = aBody ? aBody->getMaterial().staticFriction : 0.0f;
-				scalar bSF = bBody ? bBody->getMaterial().staticFriction : 0.0f;
-				scalar aDF = aBody ? aBody->getMaterial().dynamicFriction : 0.0f;
-				scalar bDF = bBody ? bBody->getMaterial().dynamicFriction : 0.0f;
-				scalar mu = (scalar)glm::vec2(aSF, bSF).length();
+				Math::scalar aSF = aBody ? aBody->getMaterial().staticFriction : 0.0f;
+				Math::scalar bSF = bBody ? bBody->getMaterial().staticFriction : 0.0f;
+				Math::scalar aDF = aBody ? aBody->getMaterial().dynamicFriction : 0.0f;
+				Math::scalar bDF = bBody ? bBody->getMaterial().dynamicFriction : 0.0f;
+				Math::scalar mu = (Math::scalar)glm::vec2(aSF, bSF).length();
 
-				scalar f = -fVel / (aInvMass + bInvMass);
+				Math::scalar f = -fVel / (aInvMass + bInvMass);
 
 				vecd friction;
 				if(abs(f) < j * mu) {

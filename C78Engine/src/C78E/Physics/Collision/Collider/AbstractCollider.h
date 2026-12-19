@@ -7,14 +7,14 @@ namespace C78E::Physics {
 	 * @brief abstract Collider, implementations describe the shapes on which Collisions can be tested
 	 * @tparam dim 2D or 2D
 	 */
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct Collider {
 	public:
-		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using AABB = AABB<dim>;
-		using Transform = Transform<dim>;
+		using vecd = Math::vec<dim>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		using AABB = Math::AABB<dim>;
+		using Transform = Math::Transform<dim>;
 
 		enum class Type {
 			None = 0, Plane, Sphere, AABB, Capsule, Cylinder, Hull, Mesh, TYPE_SIZE

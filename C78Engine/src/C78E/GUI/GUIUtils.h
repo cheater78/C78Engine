@@ -4,25 +4,25 @@
 
 namespace C78E::GUI {
 
-	static ImVec2 toImVec(glm::vec2 v) { return ImVec2{ v.x, v.y }; };
-	static ImVec4 toImVec(glm::vec4 v) { return ImVec4{ v.x, v.y, v.z, v.a }; };
+	inline ImVec2 toImVec(glm::vec2 v) { return ImVec2{ v.x, v.y }; };
+	inline ImVec4 toImVec(glm::vec4 v) { return ImVec4{ v.x, v.y, v.z, v.a }; };
 
-	static glm::vec2 fromImVec(ImVec2 v) { return glm::vec2{ v.x, v.y }; };
-	static glm::vec4 fromImVec(ImVec4 v) { return glm::vec4{ v.x, v.y, v.z, v.w }; };
+	inline glm::vec2 fromImVec(ImVec2 v) { return glm::vec2{ v.x, v.y }; };
+	inline glm::vec4 fromImVec(ImVec4 v) { return glm::vec4{ v.x, v.y, v.z, v.w }; };
 
-	static void SameLine(float relativeOffsetFromLeft = 0.f) {
+	inline void SameLine(float relativeOffsetFromLeft = 0.f) {
 		ImGui::SameLine(relativeOffsetFromLeft*ImGui::GetWindowContentRegionMax().x);
 	}
-	static const glm::vec2 autoSize() { return { 0.f, 0.f }; }
-	static const glm::vec4 autoColor() { return { 0.f, 0.f, 0.f, 0.f }; }
-	static const glm::vec4 markedColor() { return { .1f, .2f, .3f, 1.f }; }
-	static const glm::vec4 noTintColor() { return { 1.f, 1.f, 1.f, 1.f }; }
+	inline glm::vec2 autoSize() { return { 0.f, 0.f }; }
+	inline glm::vec4 autoColor() { return { 0.f, 0.f, 0.f, 0.f }; }
+	inline glm::vec4 markedColor() { return { .1f, .2f, .3f, 1.f }; }
+	inline glm::vec4 noTintColor() { return { 1.f, 1.f, 1.f, 1.f }; }
 
-	static glm::vec2 getLeftOverWindowSpace() { ImVec2 size = ImGui::GetContentRegionAvail(); return glm::vec2(size.x, size.y); }
-	static glm::vec2 getFullWindowSpace() { ImVec2 size = ImGui::GetContentRegionMax(); return glm::vec2(size.x, size.y); }
+	inline glm::vec2 getLeftOverWindowSpace() { ImVec2 size = ImGui::GetContentRegionAvail(); return glm::vec2(size.x, size.y); }
+	inline glm::vec2 getFullWindowSpace() { ImVec2 size = ImGui::GetContentRegionMax(); return glm::vec2(size.x, size.y); }
 
 	template<std::size_t bufferSize>
-	static void drawLabeledTextInput(const std::string& label, std::string& input) {
+	inline void drawLabeledTextInput(const std::string& label, std::string& input) {
 		ImGui::PushID(label.c_str());
 		ImGui::Text(label.c_str());
 		ImGui::SameLine();
@@ -33,7 +33,7 @@ namespace C78E::GUI {
 		ImGui::PopID();
 	}
 
-	static bool drawTextButton(const std::string& label) {
+	inline bool drawTextButton(const std::string& label) {
 		ImGui::PushID(label.c_str());
 		const bool pressed = ImGui::Button(label.c_str());
 		ImGui::PopID();
@@ -41,7 +41,7 @@ namespace C78E::GUI {
 	}
 
 	template<std::size_t bufferSize>
-	static bool drawLabeledFileInput(const std::string& label, std::string& input, bool save, const std::vector<FileSystem::EntryType>& filter, const FilePath& filePickerBasePath = FileSystem::C78RootDirectory) {
+	inline bool drawLabeledFileInput(const std::string& label, std::string& input, bool save, const std::vector<FileSystem::EntryType>& filter, const FilePath& filePickerBasePath = FileSystem::C78RootDirectory) {
 		bool dialog = false;
 		ImGui::PushID(label.c_str());
 		drawLabeledTextInput<bufferSize>(label, input);
@@ -58,7 +58,7 @@ namespace C78E::GUI {
 		return dialog;
 	}
 	template<std::size_t bufferSize>
-	static bool drawLabeledFileInput(const std::string& label, FilePath& input, bool save, const std::vector<FileSystem::EntryType>& filter, const FilePath& filePickerBasePath = FileSystem::C78RootDirectory) {
+	inline bool drawLabeledFileInput(const std::string& label, FilePath& input, bool save, const std::vector<FileSystem::EntryType>& filter, const FilePath& filePickerBasePath = FileSystem::C78RootDirectory) {
 		std::string inputStr = input.string();
 		bool dialog = drawLabeledFileInput<bufferSize>(label, inputStr, save, filter, filePickerBasePath);
 		input = inputStr;
@@ -66,7 +66,7 @@ namespace C78E::GUI {
 	}
 
 	template<typename T>
-	static T drawLabeledComboEnumInput(const std::string& label, T& value, size_t maxEnumValue) {
+	inline T drawLabeledComboEnumInput(const std::string& label, T& value, size_t maxEnumValue) {
 		ImGui::PushID(label.c_str());
 		ImGui::Text(label.c_str());
 		ImGui::SameLine();
@@ -92,7 +92,7 @@ namespace C78E::GUI {
 	}
 
 	template<typename T>
-	static T drawLabeledComboInput(const std::string& label, T& value, const std::vector<T>& entries) {
+	inline T drawLabeledComboInput(const std::string& label, T& value, const std::vector<T>& entries) {
 		ImGui::PushID(label.c_str());
 		ImGui::Text(label.c_str());
 		ImGui::SameLine();

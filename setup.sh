@@ -2,35 +2,53 @@
 
 # WIP build script
 
-parent_path=$( cd "$(dirname "${BASH_SOURCE[0]}")" ; pwd -P )
+parent_path=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 
-run_compiler=""
-run_premake=""
+run_compiler=()
+run_premake=()
+pkg_install=()
 
 # test Vulkan SDK
-if [[ -z "$VULKAN_SDK" && -f "$VULKAN_SDK" ]]; then
+if [[ -z "${VULKAN_SDK:-}" || ! -d "$VULKAN_SDK" ]]; then
     echo "VULKAN_SDK not found! The VulkanSDK has to be installed and the VULKAN_SDK system variable has to be set!"
     exit 1
 fi
 
 # platform detection
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then # linux
+
+    source /etc/os-release
+
+    if [[ "$ID" == "debian" || "$ID_LIKE" == *debian* ]]; then
+        pkg_install=(apt install -y)
+    else
+        pkg_install=(pacman -Sy --needed --noconfirm)
+    fi
+
     # test git
-    if ! [ -x "$(command -v git)" ]; then
-        read -p "git not found! Do you want to install it? This requires the apt package manager!(Y / n)" confirm && [[ -z "$confirm" || "$confirm" == [yY] || "$confirm" == [yY][eE][sS] ]] || exit 1
-        sudo apt install git -y
+    if ! command -v git >/dev/null 2>&1; then
+        read -r -p "git not found! Do you want to install it? (Y/n) " confirm
+        [[ -z "$confirm" || "$confirm" == [yY] || "$confirm" == [yY][eE][sS] ]] || exit 1
+        sudo "${pkg_install[@]}" git
     fi
 
     # test make
-    if ! [ -x "$(command -v make)" ]; then
-        read -p "make not found! want to install it?(Y / n)" confirm && [[ -z "$confirm" || "$confirm" == [yY] || "$confirm" == [yY][eE][sS] ]] || exit 1
-        sudo apt install make -y
+    if ! command -v make >/dev/null 2>&1; then
+        read -r -p "make not found! want to install it? (Y/n) " confirm
+        [[ -z "$confirm" || "$confirm" == [yY] || "$confirm" == [yY][eE][sS] ]] || exit 1
+        sudo "${pkg_install[@]}" make bear
     fi
-    run_compiler="make -j $(( $(nproc) + 1 ))" # nproc works for gnu only!
+    # test bear
+    if ! command -v bear >/dev/null 2>&1; then
+        read -r -p "bear not found! want to install it? (Y/n) " confirm
+        [[ -z "$confirm" || "$confirm" == [yY] || "$confirm" == [yY][eE][sS] ]] || exit 1
+        sudo "${pkg_install[@]}" bear
+    fi
+    run_compiler=(bear -- make -j "$(( $(nproc) + 1 ))") # nproc works for gnu only!
 
     # test premake
-    if [ -x "$(command -v premake)" ]; then
-        run_premake="premake gmake2"
+    if command -v premake >/dev/null 2>&1; then
+        run_premake=(premake gmake2)
     else
 		if ! [ -x "$parent_path/vendor/premake/bin/release/premake5" ]; then
             echo "premake not found! updating submodules"
@@ -40,7 +58,7 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then # linux
             make -f Bootstrap.mak linux      # Linux and similar Posix systems
             cd "$parent_path"
         fi
-        run_premake="$parent_path/vendor/premake/bin/release/premake5 gmake2"
+        run_premake=("$parent_path/vendor/premake/bin/release/premake5" gmake2)
     fi
     
 elif [[ "$OSTYPE" == "darwin"* ]]; then # Mac OSX
@@ -64,8 +82,8 @@ else
     exit 1
 fi
 
-echo "==== Creating project files($OSTYPE, $run_compiler) ===="
-$run_premake
+echo "==== Creating project files($OSTYPE) ===="
+"${run_premake[@]}"
 
-echo "==== Compiling started($OSTYPE,$run_compiler) ===="
-$run_compiler
+echo "==== Compiling started($OSTYPE) ===="
+"${run_compiler[@]}"

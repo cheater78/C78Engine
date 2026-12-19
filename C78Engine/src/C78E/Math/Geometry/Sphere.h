@@ -12,9 +12,9 @@ namespace C78E::Math {
 	struct Sphere {
 		using vecd = vec<dim>;
 		using matd = mat<dim + 1>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using AABB = AABB<dim>;
+		using Point = ::C78E::Math::Point<dim>;
+		using Vector = ::C78E::Math::Vector<dim>;
+		using AABB = ::C78E::Math::AABB<dim>;
 	public:
 		static Sphere getUnitSphere() { return Sphere(Point(0.f), Vector(1.f)); }
 	public:

@@ -93,9 +93,9 @@ namespace C78E::Math {
 			return refitMatrix<dim + 1>(m_ProjectionMatrix) * m_DimensionReduction;
 		}
 
-		template<Dimension dim>
-		Frustum<dim> getViewFrustumWith(const mat<dim + 1>& viewMatrix) const {
-			return Frustum<dim>(getProjection(), viewMatrix);
+		template<Dimension viewDim>
+		Frustum<viewDim> getViewFrustumWith(const mat<viewDim + 1>& viewMatrix) const {
+			return Frustum<viewDim>(getProjection(), viewMatrix);
 		}
 	protected:
 		matd m_DimensionReduction = matd(1.f);

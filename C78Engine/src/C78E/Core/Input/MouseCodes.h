@@ -23,7 +23,7 @@ namespace C78E::Input {
 			None				   = (uint16_t)-1,
 		};
 
-		static MouseCode mousCodeFromString(const std::string& str) {
+		inline MouseCode mousCodeFromString(const std::string& str) {
 			if(str == "MouseLeft") return Mouse::ButtonLeft;
 			if(str == "MouseRight") return Mouse::ButtonRight;
 			if(str == "MouseMiddle") return Mouse::ButtonMiddle;
@@ -35,7 +35,7 @@ namespace C78E::Input {
 			return Mouse::None;
 		}
 
-		static std::string mouseCodeToString(MouseCode key) {
+		inline std::string mouseCodeToString(MouseCode key) {
 			switch (key) {
 			case Mouse::ButtonLeft: return "MouseLeft";
 			case Mouse::ButtonRight: return "MouseRight";

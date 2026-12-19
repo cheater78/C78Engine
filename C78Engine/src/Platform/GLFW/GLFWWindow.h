@@ -17,8 +17,8 @@ namespace C78E {
 		// Window attributes
 		virtual uint32_t getWidth() const override;
 		virtual uint32_t getHeight() const override;
-		virtual uvec2 getSize() const override;
-		virtual void setSize(const uvec2& size) override;
+		virtual Math::uvec2 getSize() const override;
+		virtual void setSize(const Math::uvec2& size) override;
 
 		virtual void* getNativeWindow() const override;
 		virtual WindowProperties getWindowProperties() const override;
@@ -42,8 +42,8 @@ namespace C78E {
 		// Window Input
 		virtual bool isKeyPressed(Input::KeyCode key) override;
 		virtual bool isMousePressed(Input::MouseCode mouseButton) override;
-		virtual ivec2 getMousePositionFromWindowOriginInPixels()override; // pixels [0,size]
-		virtual void setMousePositionFromWindowOriginInPixels(const ivec2& position) override; // pixels [0,size]
+		virtual Math::ivec2 getMousePositionFromWindowOriginInPixels()override; // pixels [0,size]
+		virtual void setMousePositionFromWindowOriginInPixels(const Math::ivec2& position) override; // pixels [0,size]
 
 	protected:
 		GLFWwindow* m_GLFWwindow;

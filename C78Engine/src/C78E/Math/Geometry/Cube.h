@@ -13,13 +13,13 @@ namespace C78E::Math {
 	struct Cube {
 	public:
 		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
+		using Point = ::C78E::Math::Point<dim>;
+		using Vector = ::C78E::Math::Vector<dim>;
 		static constexpr PointsCount s_Count = 8;
-		using Points = Points<dim, s_Count>;
-		using Triangle = Triangle<dim>;
-		using Triangles = Triangles<dim, 12>;
-		using AABB = AABB<dim>;
+		using Points = ::C78E::Math::Points<dim, s_Count>;
+		using Triangle = ::C78E::Math::Triangle<dim>;
+		using Triangles = ::C78E::Math::Triangles<dim, 12>;
+		using AABB = ::C78E::Math::AABB<dim>;
 	private:
 		static const Points s_UnitCubePoints = {
 			glm::vec3(-.5f, -.5f, -.5f),

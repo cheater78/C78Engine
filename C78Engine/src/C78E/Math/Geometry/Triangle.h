@@ -12,12 +12,12 @@ namespace C78E::Math {
 	struct Triangle {
 	public:
 		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
+		using Point = ::C78E::Math::Point<dim>;
+		using Vector = ::C78E::Math::Vector<dim>;
 		static constexpr PointsCount s_Count = 3;
-		using Points = Points<dim, s_Count>;
-		using Line = Line<dim>;
-		using Lines = Lines<dim, s_Count>;
+		using Points = ::C78E::Math::Points<dim, s_Count>;
+		using Line = ::C78E::Math::Line<dim>;
+		using Lines = ::C78E::Math::Lines<dim, s_Count>;
 	private:
 		static const Points s_UnitTrianglePoints = {
 			glm::vec2(-.5f, -.25f * std::sqrt(5.f)),

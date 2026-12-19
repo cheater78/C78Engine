@@ -10,9 +10,9 @@ namespace C78E::Math {
 	struct Transform {
 	public:
 		using matd = mat<dim + 1>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using Rotation = Rotation<dim>;
+		using Point = ::C78E::Math::Point<dim>;
+		using Vector = ::C78E::Math::Vector<dim>;
+		using Rotation = ::C78E::Math::Rotation<dim>;
 	public:
 		Transform(const Point& translation = Point(0.f), const Rotation& rotation = Rotation(), const Vector& scale = Vector(1.f))
 			: m_Translation(translation), m_Rotation(rotation), m_Scale(scale), m_MatrixCacheValid(false) { }
@@ -130,11 +130,11 @@ namespace C78E::Math {
 	struct Transform<Dimensions::D2> {
 	public:
 		using matd = mat<3 + 1>;
-		using Point2 = Point<2>;
-		using Point3 = Point<3>;
-		using Point = Point3;
-		using Vector = Vector<2>;
-		using Rotation = Rotation<2>;
+		using Point2 = ::C78E::Math::Point<2>;
+		using Point3 = ::C78E::Math::Point<3>;
+		using Point = ::C78E::Math::Point<3>;
+		using Vector = ::C78E::Math::Vector<2>;
+		using Rotation = ::C78E::Math::Rotation<2>;
 	public:
 		Transform(const Point2& translation = Point2(0.f), const Rotation& rotation = Rotation(), const Vector& scale = Vector(1.f))
 			: m_Translation(translation.pad<3>(0.f)), m_Rotation(rotation), m_Scale(scale), m_MatrixCacheValid(false) {

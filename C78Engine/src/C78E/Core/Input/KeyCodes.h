@@ -140,7 +140,7 @@ namespace C78E::Input {
 
 		};
 
-		static KeyCode keyCodeFromString(const std::string& str) {
+		inline KeyCode keyCodeFromString(const std::string& str) {
 			if(str == "Space") return Key::Space;
 			if(str == "Apostrophe") return Key::Apostrophe;
 			if(str == "Comma") return Key::Comma;
@@ -264,7 +264,7 @@ namespace C78E::Input {
 			return Key::None;
 		}
 
-		static std::string keyCodeToString(KeyCode key) {
+		inline std::string keyCodeToString(KeyCode key) {
 			switch (key) {
 			case Key::Space: return "Space";
 			case Key::Apostrophe: return "Apostrophe";

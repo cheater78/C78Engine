@@ -13,13 +13,13 @@ namespace C78E::Math {
 	struct Tetrahedon {
 	public:
 		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
+		using Point = ::C78E::Math::Point<dim>;
+		using Vector = ::C78E::Math::Vector<dim>;
 		static constexpr PointsCount s_Count = 4;
-		using Points = Points<dim, s_Count>;
-		using Triangle = Triangle<dim>;
-		using Triangles = Triangles<dim, 4>;
-		using AABB = AABB<dim>;	
+		using Points = ::C78E::Math::Points<dim, s_Count>;
+		using Triangle = ::C78E::Math::Triangle<dim>;
+		using Triangles = ::C78E::Math::Triangles<dim, 4>;
+		using AABB = ::C78E::Math::AABB<dim>;
 	private:
 		static const Points s_UnitTetrahedonPoints = {
 			glm::vec3(-.5f, -.5f * (std::sqrt(3.f) / std::sqrt(5.f)), -.5f * (std::sqrt(3.f) / std::sqrt(5.f))),

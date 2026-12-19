@@ -19,7 +19,7 @@ public:
         C78E_INFO("C78ESandboxLayer detached!");
     }
 
-    void onUpdate(C78E::Timestep delta) override {
+    void onUpdate(C78E::Timestep) override {
 
 
     }
@@ -53,11 +53,11 @@ public:
 		}
     }
 
-    bool onMouseButtonPressed(C78E::MouseButtonPressedEvent e) {
+    bool onMouseButtonPressed(C78E::MouseButtonPressedEvent) {
         return false;
     }
 
-    void onWindowResize(C78E::WindowResizeEvent e) {
+    void onWindowResize(C78E::WindowResizeEvent) {
         //m_Window.getGraphicsContext().resize(e.getSize());
     }
 

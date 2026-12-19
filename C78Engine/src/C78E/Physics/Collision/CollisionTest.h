@@ -10,15 +10,15 @@
 
 namespace C78E::Physics {
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct CollisionTest {
-		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using Plane = Plane<dim>;
-		using Sphere = Sphere<dim>;
-		using AABBD = AABB<dim>;
-		using Transform = Transform<dim>;
+		using vecd = Math::vec<dim>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		using Plane = Math::Plane<dim>;
+		using Sphere = Math::Sphere<dim>;
+		using AABBD = Math::AABB<dim>;
+		using Transform = Math::Transform<dim>;
 		using ColliderD = Collider<dim>;
 		using PlaneColliderD = PlaneCollider<dim>;
 		using SphereColliderD = SphereCollider<dim>;
@@ -146,7 +146,7 @@ namespace C78E::Physics {
 			if(pointss.size() == 0) return CollisionPointsD();
 
 			size_t maxNormalIndex = 0;
-			scalar  maxNormalDist = scalar_limit::min();
+			Math::scalar  maxNormalDist = Math::scalar_limit::min();
 			for(size_t i = 0; i < pointss.size(); i++) {
 				if(pointss[i].depth > maxNormalDist) {
 					maxNormalDist = pointss[i].depth;

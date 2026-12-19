@@ -72,11 +72,11 @@ namespace C78E {
 		return naturalAligmentOf(size());
 	}
 
-	inline size_t VectorType::elementSize(Index fieldIndex) const {
+	inline size_t VectorType::elementSize(Index) const {
 		return PrimitiveType::size();
 	}
 
-	inline size_t VectorType::elementAlignment(Index fieldIndex) const {
+	inline size_t VectorType::elementAlignment(Index) const {
 		return PrimitiveType::alignment();
 	}
 
@@ -102,12 +102,12 @@ namespace C78E {
 	}
 
 	inline size_t ListType::elementSize(Index elementIndex) const {
-		C78E_CORE_VALIDATE(elementIndex < std::vector<VectorType>::size(), "ListType::fieldSize: elementIndex out of bounds.");
+		C78E_CORE_VALIDATE(elementIndex < std::vector<VectorType>::size(), return 0, "ListType::fieldSize: elementIndex out of bounds.");
 		return (*this)[elementIndex].size();
 	}
 
 	inline size_t ListType::elementAlignment(Index elementIndex) const {
-		C78E_CORE_VALIDATE(elementIndex < std::vector<VectorType>::size(), "ListType::fieldAlignment: elementIndex out of bounds.");
+		C78E_CORE_VALIDATE(elementIndex < std::vector<VectorType>::size(), return 0, "ListType::fieldAlignment: elementIndex out of bounds.");
 		return (*this)[elementIndex].alignment();
 	}
 

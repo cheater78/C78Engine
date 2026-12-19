@@ -6,19 +6,19 @@
 
 namespace C78E::Physics {
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	class CollisionWorld {
 	public:
-		using vecd = vec<dim>;
-		using Rotation = Rotation<dim>;
-		using Transform = Transform<dim>;
-		using Collider = Collider<dim>;
-		using CollisionObject = CollisionObject<dim>;
-		using CollisionPoints = CollisionPoints<dim>;
-		using Collision = Collision<dim>;
-		using CollisionTest = CollisionTest<dim>;
-		using CollisionSolver = CollisionSolver<dim>;
-		using CollisionCallbackFunc = CollisionCallbackFunc<dim>;
+		using vecd = Math::vec<dim>;
+		using Rotation = Math::Rotation<dim>;
+		using Transform = Math::Transform<dim>;
+		using Collider = ::C78E::Physics::Collider<dim>;
+		using CollisionObject = ::C78E::Physics::CollisionObject<dim>;
+		using CollisionPoints = ::C78E::Physics::CollisionPoints<dim>;
+		using Collision = ::C78E::Physics::Collision<dim>;
+		using CollisionTest = ::C78E::Physics::CollisionTest<dim>;
+		using CollisionSolver = ::C78E::Physics::CollisionSolver<dim>;
+		using CollisionCallbackFunc = ::C78E::Physics::CollisionCallbackFunc<dim>;
 	public:
 		CollisionWorld() = default;
 		CollisionWorld(CollisionWorld&) = delete;
@@ -94,15 +94,15 @@ namespace C78E::Physics {
 		CollisionCallbackFunc m_OnAnyCollision = nullptr;
 	};
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	class DynamicsWorld : public CollisionWorld<dim> {
 	public:
-		using vecd = vec<dim>;
-		using Rotation = Rotation<dim>;
-		using Transform = Transform<dim>;
-		using CollisionObject = CollisionObject<dim>;
-		using RigidBody = RigidBody<dim>;
-		using CollisionWorld = CollisionWorld<dim>;
+		using vecd = Math::vec<dim>;
+		using Rotation = Math::Rotation<dim>;
+		using Transform = Math::Transform<dim>;
+		using CollisionObject = ::C78E::Physics::CollisionObject<dim>;
+		using RigidBody = ::C78E::Physics::RigidBody<dim>;
+		using CollisionWorld = ::C78E::Physics::CollisionWorld<dim>;
 	public:
 		DynamicsWorld() = default;
 		DynamicsWorld(DynamicsWorld&) = delete;
@@ -136,8 +136,8 @@ namespace C78E::Physics {
 					transform.setRotation(rotation);
 				}
 
-				Point<dim> translation = transform.getTranslation();
-				translation += Vector<dim>(rigidBody.getVelocity()) * dt;
+				Math::Point<dim> translation = transform.getTranslation();
+				translation += Math::Vector<dim>(rigidBody.getVelocity()) * dt;
 				transform.setTranslation(translation);
 
 				// Clear Forces

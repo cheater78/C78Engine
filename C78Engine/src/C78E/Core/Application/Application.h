@@ -24,7 +24,7 @@ namespace C78E {
 		virtual uint32_t getApplicationVersion() const { return C78E_APP_DEFAULT_VERSION_NUMBER; }
 
 		// Optional Event handling method, can be overridden by derived classes
-		virtual void onEvent(Event& e) {}
+		virtual void onEvent(Event&) {}
 
 	public:
 		void run(); // Main loop, runs the application until it is closed

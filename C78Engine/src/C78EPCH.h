@@ -34,6 +34,9 @@ namespace C78E { }
 //LIB::GLM
 #include <C78E/Math/Core/GLM.h>
 
+//LIB::RENDERER
+#include <C78E/Renderer/API/GraphicsContext.h>
+
 //LIB::ENTT
 #include <entt/entt.hpp>
 

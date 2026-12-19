@@ -2,7 +2,7 @@
 
 namespace C78E {
 
-	using ImageSize = uvec2;
+	using ImageSize = Math::uvec2;
 
 	class ImageFormat {
 	public:

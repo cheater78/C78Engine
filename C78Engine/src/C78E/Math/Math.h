@@ -12,6 +12,5 @@
 
 namespace C78E {
 
-	using namespace Math;
 
 }

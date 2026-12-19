@@ -9,16 +9,16 @@ namespace C78E::Physics {
 #define EPA_MAX_ITER 32
 #endif // !EPA_MAX_ITER
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct EPA {
 	public:
-		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using Simplex = Simplex<dim>;
-		using Transform = Transform<dim>;
-		using Collider = Collider<dim>;
-		using CollisionPoints = CollisionPoints<dim>;
+		using vecd = Math::vec<dim>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		using Simplex = ::C78E::Physics::Simplex<dim>;
+		using Transform = Math::Transform<dim>;
+		using Collider = ::C78E::Physics::Collider<dim>;
+		using CollisionPoints = ::C78E::Physics::CollisionPoints<dim>;
 
 		static CollisionPoints calculate(
 			const Simplex& initialSimplex,
@@ -33,13 +33,13 @@ namespace C78E::Physics {
 				Point support = Point(Collider::calculateColliderDistanceVec(colliderA, transformA, colliderB, transformB, direction).getDirection());
 
 				// Compute distance from support to origin in the direction
-				scalar supportDist = support.getOriginVector().dot(direction);
+				Math::scalar supportDist = support.getOriginVector().dot(direction);
 
 				// Closest distance so far (used as penetration depth)
-				scalar closestDist = direction.lengthSquared(); // direction should already point toward origin
+				Math::scalar closestDist = direction.lengthSquared(); // direction should already point toward origin
 
 				// Termination condition: new support doesn't improve
-				if(isNearZero(supportDist - sqrt(closestDist))) {
+				if(Math::isNearZero(supportDist - sqrt(closestDist))) {
 					result.hasCollision = true;
 					result.depth = sqrt(closestDist);
 					result.normal = direction.normalize();
@@ -64,7 +64,7 @@ namespace C78E::Physics {
 
 			// Failed to converge
 			result.hasCollision = false;
-			result.depth = -scalar_limit::max();
+			result.depth = -Math::scalar_limit::max();
 			return result;
 		}
 
@@ -85,7 +85,7 @@ namespace C78E::Physics {
 			// For N-D, this needs to be the face normal that most directly faces the origin
 
 			Vector closestNormal = vecd(0);
-			scalar minDistance = scalar_limit::max();
+			Math::scalar minDistance = Math::scalar_limit::max();
 
 			for(size_t i = 0; i < simplex.size(); ++i) {
 				const Point& p0 = simplex[i];
@@ -96,7 +96,7 @@ namespace C78E::Physics {
 				Vector normal = edge.constructNormal();
 				if(Math::isNearZero(normal.lengthSquared())) continue;
 				normal = normal.normalize();
-				scalar dist = normal.dot(p0.getOriginVector()); // distance from origin
+				Math::scalar dist = normal.dot(p0.getOriginVector()); // distance from origin
 
 				if(dist < minDistance && dist > 0) {
 					minDistance = dist;
@@ -104,7 +104,7 @@ namespace C78E::Physics {
 				}
 			}
 
-			if(!isNearZero(closestNormal.lengthSquared())) {
+			if(!Math::isNearZero(closestNormal.lengthSquared())) {
 				outDirection = closestNormal;
 				return true;
 			}

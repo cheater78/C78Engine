@@ -94,7 +94,7 @@ namespace C78E {
 		);
 		
 		glfwSetKeyCallback(m_GLFWwindow,
-			[](GLFWwindow* window, int key, int scancode, int action, int mods) {
+			[](GLFWwindow* window, int key, int, int action, int) {
 				GLFWWindow& win = *(GLFWWindow*)glfwGetWindowUserPointer(window);
 				switch (action) {
 				case GLFW_PRESS: {
@@ -125,7 +125,7 @@ namespace C78E {
 		);
 
 		glfwSetMouseButtonCallback(m_GLFWwindow,
-			[](GLFWwindow* window, int button, int action, int mods) {
+			[](GLFWwindow* window, int button, int action, int) {
 				GLFWWindow& win = *(GLFWWindow*)glfwGetWindowUserPointer(window);
 				switch (action) {
 				case GLFW_PRESS: {
@@ -166,11 +166,11 @@ namespace C78E {
 		destroyGLFWwindow(m_GLFWwindow);
 	}
 
-	void GLFWWindow::onUpdate(Timestep delta) {
+	void GLFWWindow::onUpdate(Timestep) {
 		glfwPollEvents();
 	}
 
-	void GLFWWindow::onEvent(Event& e) {
+	void GLFWWindow::onEvent(Event&) {
 	}
 
 	void GLFWWindow::onDebugRender() {
@@ -187,7 +187,7 @@ namespace C78E {
 	glm::uvec2 GLFWWindow::getSize() const {
 		return m_WindowProperties.size;
 	}
-	void GLFWWindow::setSize(const uvec2& size) {
+	void GLFWWindow::setSize(const Math::uvec2& size) {
 		C78E_CORE_VALIDATE(m_WindowProperties.windowMode != WindowMode::BorderlessWindow, return, "GLFWWindow::setResolution: called in BorderlessWindow mode!");
 		glm::ivec2 origin = { 0, 0 };
 		glfwGetWindowFrameSize(m_GLFWwindow, &origin.x, &origin.y, nullptr, nullptr);
@@ -315,13 +315,13 @@ namespace C78E {
 		return state == GLFW_PRESS;
 	}
 
-	ivec2 GLFWWindow::getMousePositionFromWindowOriginInPixels() {
+	Math::ivec2 GLFWWindow::getMousePositionFromWindowOriginInPixels() {
 		double xpos, ypos;
 		glfwGetCursorPos(m_GLFWwindow, &xpos, &ypos);
 		return { static_cast<int>(xpos), static_cast<int>(ypos) };
 	}
 
-	void GLFWWindow::setMousePositionFromWindowOriginInPixels(const ivec2& position) {
+	void GLFWWindow::setMousePositionFromWindowOriginInPixels(const Math::ivec2& position) {
 		glfwSetCursorPos(m_GLFWwindow, static_cast<double>(position.x), static_cast<double>(position.y));
 	}
 

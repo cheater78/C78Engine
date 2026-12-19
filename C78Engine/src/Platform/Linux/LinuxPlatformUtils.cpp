@@ -34,8 +34,8 @@ namespace C78E {
 			call += " --filename=\"" + filepath.string() + "\"";
 		if(!title.empty())
 			call += " --title=\"" + title + "\"";
-		if(!filter.empty())
-			for(FileSystem::EntryType type : filter)
+		if (!filter.empty()) {
+			for (FileSystem::EntryType type : filter) {
 				if(type == FileSystem::EntryType::Directory){
 					call += " --directory";
 					break;
@@ -44,8 +44,12 @@ namespace C78E {
 						+ FileSystem::stringFromEntryType(type)
 						+ " | " + std::join(FileSystem::extensionsFromEntryType(type), " ") + "\"";
 				}
+			}
+		}
 		if(save)
 			call += " --save";
+		if(multiple)
+			call += " --multiple";
 
 		return call;
 	}

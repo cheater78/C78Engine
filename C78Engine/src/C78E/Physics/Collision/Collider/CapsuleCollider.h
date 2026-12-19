@@ -8,19 +8,19 @@ namespace C78E::Physics {
 	 * @brief CapsuleCollider, with a base LineSegment form start to end, extending of by radius
 	 * @tparam dim 2D or 3D 
 	 */
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct CapsuleCollider : public Collider<dim> {
 	public:
-		using vecd = vec<dim>;
-		using matd = mat<dim + 1>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using AABB = AABB<dim>;
-		using Collider = Collider<dim>;
-		using Transform = Transform<dim>;
+		using vecd = Math::vec<dim>;
+		using matd = Math::mat<dim + 1>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		using AABB = Math::AABB<dim>;
+		using Collider = ::C78E::Physics::Collider<dim>;
+		using Transform = Math::Transform<dim>;
 	public:
 		CapsuleCollider() = default;
-		CapsuleCollider(Point start, Point end, scalar radius) : Collider(), m_Start(start), m_End(end), m_Radius(Vector(radius)) { }
+		CapsuleCollider(Point start, Point end, Math::scalar radius) : Collider(), m_Start(start), m_End(end), m_Radius(Vector(radius)) { }
 		CapsuleCollider(Point start, Point end, Vector radius) : Collider(), m_Start(start), m_End(end), m_Radius(radius) { }
 		CapsuleCollider(CapsuleCollider&) = default;
 		CapsuleCollider(const CapsuleCollider&) = default;
@@ -55,7 +55,7 @@ namespace C78E::Physics {
 			const Point pointCapsuleLocal = Math::transform(point, transPointSpaceToCapsuleLocal);
 
 			// Axis from Start to End, check startLocal point vector -> axis relative length projection of point on axis (,0] (0,1) [1,)
-			const scalar pointAxisComponent = getAxis().dot(pointCapsuleLocal - getStart()) / getAxis().lengthSquared();
+			const Math::scalar pointAxisComponent = getAxis().dot(pointCapsuleLocal - getStart()) / getAxis().lengthSquared();
 
 			const Point baseAxisPointCapsuleLocal = getStart() + glm::clamp(pointAxisComponent, 0.f, 1.f) * getAxis();
 			const Vector normalBaseAxisPointToPointDirectionCapsuleLocal = (pointCapsuleLocal - baseAxisPointCapsuleLocal).getDirection();
@@ -72,7 +72,7 @@ namespace C78E::Physics {
 			const Vector directionCapsuleLocal = Math::transform(direction, transVectorSpaceToCapsuleLocal);
 
 			// Axis from Start to End, check startLocal point vector -> axis relative length projection of point on axis (,0] (0,1) [1,)
-			const scalar directionAxisComponent = getAxis().dot(directionCapsuleLocal) / getAxis().lengthSquared();
+			const Math::scalar directionAxisComponent = getAxis().dot(directionCapsuleLocal) / getAxis().lengthSquared();
 
 			const Point baseAxisPointCapsuleLocal = getStart() + glm::clamp(directionAxisComponent, 0.f, 1.f) * getAxis();
 			const Vector normalBaseAxisPointToPointDirectionCapsuleLocal = (directionCapsuleLocal - baseAxisPointCapsuleLocal).getDirection();
@@ -89,8 +89,8 @@ namespace C78E::Physics {
 		virtual Collider::Type getType() const { return Collider::Type::Capsule; }
 	protected:
 		Vector ellipsiodSurfacePointOffset(const Vector& direction) const {
-			scalar t = 0.f;
-			for(Dimension i = 0; i < dim; i++) {
+			Math::scalar t = 0.f;
+			for(Math::Dimension i = 0; i < dim; i++) {
 				t += (direction[i] * direction[i]) / (m_Radius[i] * m_Radius[i]);
 			}
 			return (1.f / glm::sqrt(t)) * m_Radius;
@@ -101,8 +101,8 @@ namespace C78E::Physics {
 		Vector m_Radius = Vector();
 	};
 
-	template<Dimension dim>
-	CapsuleCollider<dim> transform(const CapsuleCollider<dim>& collider, const Transform<dim>& transform) {
+	template<Math::Dimension dim>
+	CapsuleCollider<dim> transform(const CapsuleCollider<dim>& collider, const Math::Transform<dim>& transform) {
 		return CapsuleCollider<dim>(Math::transform(collider.getStart(), transform.toMat()), Math::transform(collider.getEnd(), transform.toMat()), Math::transform(collider.getRadius(), transform.toMat()));
 	}
 

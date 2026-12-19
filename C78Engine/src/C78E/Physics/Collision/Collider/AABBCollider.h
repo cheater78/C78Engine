@@ -8,16 +8,16 @@ namespace C78E::Physics {
 	 * @brief AxisAlignedBoundingBoxCollider, based on AABB
 	 * @tparam dim 2D -> AABB<2D> or 3D -> AABB<3D>
 	 */
-	template<Dimension dim>
-	struct AABBCollider : public Collider<dim>, protected AABB<dim> {
+	template<Math::Dimension dim>
+	struct AABBCollider : public Collider<dim>, protected Math::AABB<dim> {
 	public:
-		using vecd = vec<dim>;
-		using matd = mat<dim + 1>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using Transform = Transform<dim>;
-		using Collider = Collider<dim>;
-		using AABB = AABB<dim>;
+		using vecd = Math::vec<dim>;
+		using matd = Math::mat<dim + 1>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		using Transform = Math::Transform<dim>;
+		using Collider = ::C78E::Physics::Collider<dim>;
+		using AABB = Math::AABB<dim>;
 	public:
 		AABBCollider() = default;
 		AABBCollider(Point min, Point max) : Collider(), AABB(min, max) { }
@@ -74,8 +74,8 @@ namespace C78E::Physics {
 		// AABB
 	};
 
-	template<Dimension dim>
-	AABBCollider<dim> transform(const AABBCollider<dim>& aabb, Transform<dim>& transform) {
+	template<Math::Dimension dim>
+	AABBCollider<dim> transform(const AABBCollider<dim>& aabb, Math::Transform<dim>& transform) {
 		return AABBCollider<dim>(Math::transform(aabb.getBounds(), transform.toMat()));
 	}
 

@@ -11,7 +11,7 @@ namespace C78E {
 		bool isValid() const { return (bool)*this; }
 
 		void* data() const { return (void*)&m_UUID[0]; }
-		const size_t size() const { return 2 * sizeof(uint64_t); }
+		size_t size() const { return 2 * sizeof(uint64_t); }
 
 		operator bool() const { return (m_UUID[0] | m_UUID[1]); }
 		friend bool operator<(const UUID& l, const UUID& r) { return l.m_UUID[1] < r.m_UUID[1] || (l.m_UUID[1] == r.m_UUID[1] && l.m_UUID[0] < r.m_UUID[0]); }

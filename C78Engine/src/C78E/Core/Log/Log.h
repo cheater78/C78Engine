@@ -18,7 +18,7 @@ namespace C78E {
 		inline static Ref<spdlog::sinks::ringbuffer_sink_mt> getRingBufferSink() { return s_RingbufferSink; }
 
 	private:
-		static const size_t c_MaxLogLines = 8192;
+		static constexpr size_t c_MaxLogLines = 8192;
 
 		static Scope<spdlog::formatter> s_Formatter;
 

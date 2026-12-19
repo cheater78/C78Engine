@@ -34,10 +34,10 @@ namespace C78E {
 		m_LayerStack.pushOverlay(layer);
 	}
 
-	inline bool Window::isRunning() const {
+	bool Window::isRunning() const {
 		return m_Running;
 	}
-	inline void Window::close() {
+	void Window::close() {
 		C78E_CORE_VALIDATE(isRunning(), return, "Window::close: Window is not alive!");
 		m_Running = false;
 	}
@@ -94,23 +94,23 @@ namespace C78E {
 		}
 	}
 
-	vec2 Window::getMousePositionFromWindowOriginWindowRelative() {
-		return vec2(getMousePositionFromWindowOriginInPixels()) / vec2(getSize());
+	Math::vec2 Window::getMousePositionFromWindowOriginWindowRelative() {
+		return Math::vec2(getMousePositionFromWindowOriginInPixels()) / Math::vec2(getSize());
 	}
 
-	vec2 Window::getMousePositionFromWindowCenterWindowRelative() {
-		const ivec2 mousePosition = getMousePositionFromWindowOriginInPixels();
-		const vec2 windowHalfSize = 0.5f * vec2(getSize());
-		const vec2 centeredMousePosition = vec2(mousePosition) - windowHalfSize;
+	Math::vec2 Window::getMousePositionFromWindowCenterWindowRelative() {
+		const Math::ivec2 mousePosition = getMousePositionFromWindowOriginInPixels();
+		const Math::vec2 windowHalfSize = 0.5f * Math::vec2(getSize());
+		const Math::vec2 centeredMousePosition = Math::vec2(mousePosition) - windowHalfSize;
 		return centeredMousePosition / windowHalfSize;
 	}
 
-	void Window::setMousePositionFromWindowOriginWindowRelative(const vec2& position) {
-		setMousePositionFromWindowOriginInPixels(ivec2(vec2(getSize()) * position));
+	void Window::setMousePositionFromWindowOriginWindowRelative(const Math::vec2& position) {
+		setMousePositionFromWindowOriginInPixels(Math::ivec2(Math::vec2(getSize()) * position));
 	}
 
-	void Window::setMousePositionFromWindowCenterWindowRelative(const vec2& position) {
-		setMousePositionFromWindowOriginInPixels(ivec2(0.5f * vec2(getSize()) * position));
+	void Window::setMousePositionFromWindowCenterWindowRelative(const Math::vec2& position) {
+		setMousePositionFromWindowOriginInPixels(Math::ivec2(0.5f * Math::vec2(getSize()) * position));
 	}
 
 	void Window::setResolution(const Resolution& resolution) {

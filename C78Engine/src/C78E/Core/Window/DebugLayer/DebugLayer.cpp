@@ -71,7 +71,6 @@ namespace C78E {
 	void DebugLayer::end() {
 
 		ImGuiIO& io = ImGui::GetIO();
-		Application& app = Application::get();
 		io.DisplaySize = ImVec2(static_cast<float>(m_Window.getWidth()), static_cast<float>(m_Window.getHeight()));
 		
 		// Rendering

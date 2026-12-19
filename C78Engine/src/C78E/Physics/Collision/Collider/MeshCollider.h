@@ -8,17 +8,17 @@ namespace C78E::Physics {
 	 * @brief HullCollider, for convex Meshes
 	 * @tparam dim
 	 */
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct MeshCollider : protected AABBCollider<dim> {
-		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using AABB = AABB<dim>;
-		using Collider = Collider<dim>;
-		using AABBCollider = AABBCollider<dim>;
-		using HullCollider = HullCollider<dim>;
-		using DynamicHullColliders = DynamicHullColliders<dim>;
-		using Transform = Transform<dim>;
+		using vecd = Math::vec<dim>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		using AABB = Math::AABB<dim>;
+		using Collider = ::C78E::Physics::Collider<dim>;
+		using AABBCollider = ::C78E::Physics::AABBCollider<dim>;
+		using HullCollider = ::C78E::Physics::HullCollider<dim>;
+		using DynamicHullColliders = ::C78E::Physics::DynamicHullColliders<dim>;
+		using Transform = Math::Transform<dim>;
 	public:
 		MeshCollider() = default;
 		MeshCollider(MeshCollider&) = default;
@@ -63,8 +63,8 @@ namespace C78E::Physics {
 		DynamicHullColliders m_HullColliders;
 	};
 
-	template<Dimension dim>
-	MeshCollider<dim> transform(const MeshCollider<dim>& collider, const Transform<dim>& transform) {
+	template<Math::Dimension dim>
+	MeshCollider<dim> transform(const MeshCollider<dim>& collider, const Math::Transform<dim>& transform) {
 		MeshCollider<dim> transformedCollider = collider;
 		for(const HullCollider<dim>& hull : transformedCollider.getHullColliders()) {
 			hull = Math::transform(hull, transform);

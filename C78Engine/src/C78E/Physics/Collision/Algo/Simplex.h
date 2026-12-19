@@ -4,15 +4,15 @@
 
 namespace C78E::Physics {
 
-	template<Dimension dim>
+	template<Math::Dimension dim>
 	struct Simplex {
-		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		template<PointsCount size>
-		using Points = Points<dim, size>;
-		template<VectorsCount size>
-		using Vectors = Vectors<dim, size>;
+		using vecd = Math::vec<dim>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		template<Math::PointsCount size>
+		using Points = Math::Points<dim, size>;
+		template<Math::VectorsCount size>
+		using Vectors = Math::Vectors<dim, size>;
 	public:
 		Simplex() : m_Points(), m_Size(0) { }
 

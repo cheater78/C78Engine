@@ -15,13 +15,13 @@ namespace C78E {
 	}
 
 	CPUImage::CPUImage()
-		: m_Format(ImageFormat::R8), m_Data(1) {
+		: m_Data(1), m_Format(ImageFormat::R8) {
 		C78E_CORE_ASSERT(m_Data, "Failed to create Image!");
 		(*m_Data.as<uint8_t>()) = 0xFF; // White Pixel
 	}
 
 	CPUImage::CPUImage(ImageFormat format, size_t pixelCount, const void* data)
-		: m_Format(format), m_Data(pixelCount * format.getByteSize(), data) {
+		: m_Data(pixelCount * format.getByteSize(), data), m_Format(format) {
 	}
 
 	CPUImage::~CPUImage() {

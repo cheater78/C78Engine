@@ -6,7 +6,7 @@ namespace C78E::Renderer {
 	//TODO: just a dummy rn
 	class GraphicsContext {
 	public:
-		static Scope<GraphicsContext> create(Window& window) {
+		static Scope<GraphicsContext> create(Window&) {
 			return Scope<GraphicsContext>();
 		}
 

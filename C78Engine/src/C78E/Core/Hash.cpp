@@ -7,7 +7,7 @@ namespace C78E {
 		return m_Hash;
 	}
 	inline size_t Hash::combine(size_t hash0, size_t hash1) {
-		return hash0 ^ hash1 + 0x9e3779b9 + (hash0 << 6) + (hash0 >> 2);
+		return hash0 ^ (hash1 + 0x9e3779b9 + (hash0 << 6) + (hash0 >> 2));
 	}
 	inline size_t Hash::hashByte(const uint8_t& byte) {
 		return std::hash<uint8_t>{}(byte);

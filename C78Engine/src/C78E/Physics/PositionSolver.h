@@ -3,15 +3,15 @@
 
 namespace C78E::Physics {
 
-	template <Dimension dim>
+	template <Math::Dimension dim>
 	class PositionSolver : public CollisionSolver<dim> {
 	public:
-		using vecd = vec<dim>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using Transform = Transform<dim>;
-		using CollisionObject = CollisionObject<dim>;
-		using RigidBody = RigidBody<dim>;
+		using vecd = Math::vec<dim>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		using Transform = Math::Transform<dim>;
+		using CollisionObject = ::C78E::Physics::CollisionObject<dim>;
+		using RigidBody = ::C78E::Physics::RigidBody<dim>;
 		virtual ~PositionSolver() = default;
 
 		virtual void solve(std::vector<Collision<dim>>& collisions, Timestep deltaTime) override {
@@ -22,8 +22,8 @@ namespace C78E::Physics {
 				Transform& aTransform = aBody->getTransform();
 				Transform& bTransform = bBody->getTransform();
 
-				const scalar aIsStatic = static_cast<scalar>(aBody->isStatic());
-				const scalar bIsStatic = static_cast<scalar>(bBody->isStatic());
+				const Math::scalar aIsStatic = static_cast<Math::scalar>(aBody->isStatic());
+				const Math::scalar bIsStatic = static_cast<Math::scalar>(bBody->isStatic());
 
 				vecd resolution = collision.points.normal * collision.points.depth / glm::max(1.f, aIsStatic + bIsStatic);
 

@@ -1,5 +1,6 @@
 #include "C78EPCH.h"
 #include "Console.h"
+#include <cstring>
 
 #include <C78E/Core/Events/KeyEvent.h>
 #include <C78E/Core/Input/KeyCombo.h>
@@ -122,7 +123,7 @@ namespace C78E {
 		char* s = m_InputBuffer;
 		if (s[0])
 			onExecute(s);
-		strcpy_s(s, sizeof(m_InputBuffer), ""); //TODO: better buffer handling, clear all
+		std::memset(s, 0, sizeof(m_InputBuffer)); //TODO: better buffer handling, clear all
 	}
 
 	void Console::onExecute(const char* cmd) {

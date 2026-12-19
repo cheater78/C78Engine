@@ -11,7 +11,7 @@ namespace C78E::ImGuiImplementation {
 
     }
 
-    void renderDrawData(ImDrawData* draw_data) {
+    void renderDrawData(ImDrawData*) {
 
     }
 

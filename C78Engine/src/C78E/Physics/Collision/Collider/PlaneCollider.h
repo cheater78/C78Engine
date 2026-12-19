@@ -8,20 +8,20 @@ namespace C78E::Physics {
 	 * @brief PlaneCollider, with a Normal, and support point normal * distance
 	 * @tparam dim 2D -> LineCollider or 3D -> PlaneCollider
 	 */
-	template<Dimension dim>
-	struct PlaneCollider : public Collider<dim>, public Plane<dim> {
+	template<Math::Dimension dim>
+	struct PlaneCollider : public Collider<dim>, public Math::Plane<dim> {
 	public:
-		using vecd = vec<dim>;
-		using matd = mat<dim + 1>;
-		using Point = Point<dim>;
-		using Vector = Vector<dim>;
-		using Plane = Plane<dim>;
-		using AABB = AABB<dim>;
-		using Transform = Transform<dim>;
-		using Collider = Collider<dim>;
+		using vecd = Math::vec<dim>;
+		using matd = Math::mat<dim + 1>;
+		using Point = Math::Point<dim>;
+		using Vector = Math::Vector<dim>;
+		using Plane = Math::Plane<dim>;
+		using AABB = Math::AABB<dim>;
+		using Transform = Math::Transform<dim>;
+		using Collider = ::C78E::Physics::Collider<dim>;
 	public:
 		PlaneCollider() = default;
-		PlaneCollider(Vector normal, scalar distance) : Collider(), Plane(normal, distance) { }
+		PlaneCollider(Vector normal, Math::scalar distance) : Collider(), Plane(normal, distance) { }
 		PlaneCollider(PlaneCollider&) = default;
 		PlaneCollider(const PlaneCollider&) = default;
 		~PlaneCollider() = default;
@@ -29,14 +29,14 @@ namespace C78E::Physics {
 		virtual Vector getNormal() const {
 			return Plane::getNormal();
 		}
-		virtual scalar getDistance() const {
+		virtual Math::scalar getDistance() const {
 			return Plane::getDistance();
 		}
 
 		virtual void setNormal(Vector normal) {
 			Plane::setNormal(normal);
 		}
-		virtual void setDistance(scalar distance) {
+		virtual void setDistance(Math::scalar distance) {
 			Plane::setDistance(distance);
 		}
 
@@ -73,8 +73,8 @@ namespace C78E::Physics {
 		// Plane
 	};
 
-	template<Dimension dim>
-	PlaneCollider<dim> transform(const PlaneCollider<dim>& plane, const Transform<dim>& transform) {
+	template<Math::Dimension dim>
+	PlaneCollider<dim> transform(const PlaneCollider<dim>& plane, const Math::Transform<dim>& transform) {
 		return PlaneCollider<dim>(Math::transform(plane.getPlane(), transform.toMat()));
 	}
 

@@ -36,8 +36,8 @@ namespace C78E {
 		void pushOverlay(Ref<Layer> layer);
 
 		// Window Handling
-		inline bool isRunning() const;
-		inline void close();
+		bool isRunning() const;
+		void close();
 
 		// Graphics
 		Renderer::GraphicsContext& getGraphicsContext() const;
@@ -47,15 +47,15 @@ namespace C78E {
 		void callEvent(Event& e);
 
 	public: // Window Interface
-		virtual void onUpdate(Timestep delta) {}; // opt. Update for Winwow, Layers are handled separately
-		virtual void onEvent(Event& e) {}; // opt. Events for Winwow, Events are dispatched to Layers separately
+		virtual void onUpdate(Timestep) {}; // opt. Update for Winwow, Layers are handled separately
+		virtual void onEvent(Event&) {}; // opt. Events for Winwow, Events are dispatched to Layers separately
 		virtual void onDebugRender() {}; // opt. Debug for Winwow, Layers Debug Content is handled separately
 
 		// Window attributes
 		virtual uint32_t getWidth() const = 0;
 		virtual uint32_t getHeight() const = 0;
-		virtual uvec2 getSize() const = 0;
-		virtual void setSize(const uvec2& size) = 0;
+		virtual Math::uvec2 getSize() const = 0;
+		virtual void setSize(const Math::uvec2& size) = 0;
 		
 
 		virtual void* getNativeWindow() const = 0;
@@ -81,15 +81,15 @@ namespace C78E {
 		virtual bool isKeyPressed(Input::KeyCode key) = 0;
 		virtual bool isMousePressed(Input::MouseCode mouseButton) = 0;
 
-		virtual ivec2 getMousePositionFromWindowOriginInPixels() = 0; // pixels [0,size]
-		virtual vec2 getMousePositionFromWindowOriginWindowRelative(); // UV [0,1]
-		virtual vec2 getMousePositionFromWindowCenterWindowRelative(); // NDC [-1,1]
-		inline vec2 getMousePositionNDC() { return getMousePositionFromWindowCenterWindowRelative(); }
+		virtual Math::ivec2 getMousePositionFromWindowOriginInPixels() = 0; // pixels [0,size]
+		virtual Math::vec2 getMousePositionFromWindowOriginWindowRelative(); // UV [0,1]
+		virtual Math::vec2 getMousePositionFromWindowCenterWindowRelative(); // NDC [-1,1]
+		inline Math::vec2 getMousePositionNDC() { return getMousePositionFromWindowCenterWindowRelative(); }
 
-		virtual void setMousePositionFromWindowOriginInPixels(const ivec2& position) = 0; // pixels [0,size]
-		virtual void setMousePositionFromWindowOriginWindowRelative(const vec2& position); // UV [0,1]
-		virtual void setMousePositionFromWindowCenterWindowRelative(const vec2& position); // NDC [-1,1]
-		inline void setMousePositionNDC(const vec2& position) { setMousePositionFromWindowCenterWindowRelative(position); }
+		virtual void setMousePositionFromWindowOriginInPixels(const Math::ivec2& position) = 0; // pixels [0,size]
+		virtual void setMousePositionFromWindowOriginWindowRelative(const Math::vec2& position); // UV [0,1]
+		virtual void setMousePositionFromWindowCenterWindowRelative(const Math::vec2& position); // NDC [-1,1]
+		inline void setMousePositionNDC(const Math::vec2& position) { setMousePositionFromWindowCenterWindowRelative(position); }
 
 	public:
 		void setResolution(const Resolution& resolution);
